@@ -79,7 +79,7 @@ Regras:
 - Preencha o template em `.github/pull_request_template.md`.
 - Use rascunho (draft) enquanto estiver incompleta.
 - Antes de abrir: `npm run typecheck && npm run lint && npm test`.
-- O workflow `ci` (tipos, lint, testes e build) e o `security` (CodeQL, gitleaks, `npm audit` e revisão de dependências) precisam passar.
+- O workflow `ci` (tipos, lint, testes e build) e o `security` (gitleaks e `npm audit`) precisam passar.
 
 ## Releases
 
