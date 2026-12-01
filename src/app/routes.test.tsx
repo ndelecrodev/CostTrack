@@ -34,6 +34,8 @@ vi.mock('@/features/auth/api', () => ({
   updatePassword: vi.fn(),
 }))
 
+vi.mock('@/features/approvals/hooks', () => ({ usePendingCounts: () => ({}) }))
+
 vi.mock('@/features/workspaces/hooks', () => ({
   useAccount: () => ({
     data: state.account,

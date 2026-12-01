@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { NewPasswordPage } from '@/features/auth/NewPasswordPage'
 import { RecoverPage } from '@/features/auth/RecoverPage'
+import { ApprovalsPage } from '@/features/approvals/ApprovalsPage'
 import { ExpensesPage } from '@/features/expenses/ExpensesPage'
 import { SpacesPage } from '@/features/workspaces/SpacesPage'
 import { ForbiddenScreen, NotFoundScreen, SessionExpiredScreen } from './ErrorScreens'
@@ -53,7 +54,7 @@ export function AppRoutes() {
               <Route path="lancamentos/novo" element={<ExpensesPage mode="new" />} />
               <Route path="lancamentos/:id" element={<ExpensesPage mode="edit" />} />
               <Route path="lancamentos/:id/comprovante" element={<ExpensesPage mode="receipt" />} />
-              <Route path="aprovacoes" element={<PagePlaceholder title="Aprovações" />} />
+              <Route path="aprovacoes" element={<ApprovalsPage />} />
               <Route path="projetos" element={<PagePlaceholder title="Projetos" />} />
               <Route path="relatorios" element={<PagePlaceholder title="Relatórios" />} />
               <Route path="equipe" element={<PagePlaceholder title="Equipe" />} />

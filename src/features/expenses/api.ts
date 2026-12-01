@@ -30,6 +30,7 @@ export const expenseRowSchema = z.object({
   receipt_path: z.string().nullable(),
   rejection_reason: z.string().nullable(),
   created_by: z.string(),
+  created_at: z.string(),
   project_name: z.string(),
   category_name: z.string(),
   vendor_name: z.string().nullable(),
