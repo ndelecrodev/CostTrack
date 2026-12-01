@@ -11,6 +11,7 @@ import {
   rememberWorkspace,
   resolveGate,
 } from '@/features/workspaces/gate'
+import { usePendingCounts } from '@/features/approvals/hooks'
 import { useAccount } from '@/features/workspaces/hooks'
 import {
   WorkspaceContextProvider,
@@ -70,7 +71,11 @@ export function HomeRedirect() {
   return <Navigate to={homePath(data.spaces, readLastWorkspace())} replace />
 }
 
-function buildValue(account: Account, currentId: string): WorkspaceContextValue | null {
+function buildValue(
+  account: Account,
+  currentId: string,
+  pendingByWorkspace: Record<string, number>,
+): WorkspaceContextValue | null {
   const current = account.spaces.find((s) => s.id === currentId)
   if (!current) return null
   const toSummary = (s: Account['spaces'][number]) => ({
@@ -78,7 +83,7 @@ function buildValue(account: Account, currentId: string): WorkspaceContextValue 
     name: s.name,
     role: s.role,
     archived: s.archived,
-    pending: 0,
+    pending: pendingByWorkspace[s.id] ?? 0,
   })
   return {
     user: {
@@ -96,7 +101,8 @@ function buildValue(account: Account, currentId: string): WorkspaceContextValue 
 export function WorkspaceRoute() {
   const { ws } = useParams()
   const { data } = useAccount()
-  const value = data && ws ? buildValue(data, ws) : null
+  const pending = usePendingCounts(data?.spaces ?? [])
+  const value = data && ws ? buildValue(data, ws, pending) : null
 
   useEffect(() => {
     if (value) rememberWorkspace(value.current.id)
@@ -115,9 +121,10 @@ export function WorkspaceRoute() {
 /** Platform screens (Portfolio, Spaces, Profile) use the last workspace only for the menu. */
 export function PlatformRoute() {
   const { data } = useAccount()
+  const pending = usePendingCounts(data?.spaces ?? [])
   if (!data) return <FullPageLoading />
   const picked = pickWorkspace(data.spaces, readLastWorkspace())
-  const value = picked ? buildValue(data, picked.id) : null
+  const value = picked ? buildValue(data, picked.id, pending) : null
   if (!value) return <NotFoundScreen home="/" />
   return (
     <WorkspaceContextProvider value={value}>

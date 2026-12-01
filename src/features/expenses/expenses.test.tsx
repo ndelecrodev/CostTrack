@@ -37,6 +37,8 @@ vi.mock('@/features/auth/AuthProvider', () => ({
   }),
 }))
 
+vi.mock('@/features/approvals/hooks', () => ({ usePendingCounts: () => ({}) }))
+
 vi.mock('@/features/workspaces/hooks', () => ({
   useAccount: () => ({
     data: account.data,
@@ -86,6 +88,7 @@ const row = (over: Partial<ExpenseRow> = {}): ExpenseRow => ({
   receipt_path: null,
   rejection_reason: null,
   created_by: 'u1',
+  created_at: '2026-11-30T12:00:00Z',
   project_name: 'App Mobile',
   category_name: 'Pessoas',
   vendor_name: null,
