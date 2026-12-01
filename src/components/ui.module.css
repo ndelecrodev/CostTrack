@@ -604,3 +604,62 @@
     var(--primary-border) 2px 4px
   );
 }
+
+/* StackedBarChart */
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.chartLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.chartSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.chartDetails {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.chartDetails summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+.chartTable {
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.chartTable th,
+.chartTable td {
+  padding: 4px 20px 4px 0;
+  text-align: left;
+}
+.chartTable thead th {
+  color: var(--text-3);
+  font-weight: 500;
+}
+.chartTable tbody th {
+  font-weight: 500;
+}
+.chartNum {
+  text-align: right !important;
+}
