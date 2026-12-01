@@ -6,8 +6,7 @@ Este guia descreve o fluxo de branches, o padrão de commits, as regras de Pull 
 
 - Nunca versione segredos. `.env` fica fora do Git; apenas `.env.example` é versionado.
 - A pasta `handoff/` não é versionada.
-- Nunca adicione atribuição, menção ou coautoria de IA em commits, PRs ou arquivos. O gancho `commit-msg` recusa essas mensagens; não contorne com `--no-verify`.
-- Depois de clonar, rode `git config core.hooksPath .githooks`.
+- Nunca adicione atribuição, menção ou coautoria de IA em commits, PRs ou arquivos.
 
 ## Branches
 
