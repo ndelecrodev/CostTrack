@@ -16,6 +16,9 @@ export interface ListParams {
   dir: SortDir
   page: number
   size: number
+  /** Explicit date range (exports); when set it replaces period. Not part of the URL. */
+  dateFrom?: string | null
+  dateTo?: string | null
 }
 
 export const DEFAULT_PARAMS: ListParams = {

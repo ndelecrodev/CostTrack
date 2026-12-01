@@ -35,6 +35,8 @@ import {
 } from './hooks'
 import { canCreate, canDelete, canEdit, canMarkPaid } from './permissions'
 import { ReceiptDialog } from './ReceiptDialog'
+import { ExportDialog } from '@/features/reports/ExportDialog'
+import { exportScopeFor, scopeText } from '@/features/reports/scope'
 import s from './expenses.module.css'
 
 const EMPTY_SET: ReadonlySet<string> = new Set()
@@ -91,6 +93,7 @@ export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
       return { scope, ids: typeof v === 'function' ? v(prev) : v }
     })
   const [confirmIds, setConfirmIds] = useState<string[] | null>(null)
+  const [exportScope, setExportScope] = useState<'filter' | 'selected' | null>(null)
 
   const rows = useMemo(() => list.data?.rows ?? [], [list.data])
   const total = list.data?.total ?? 0
@@ -239,7 +242,7 @@ export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
         subtitle="Todos os custos registrados nos projetos"
         actions={
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <Button variant="secondary" disabled title="A exportação chega no marco de Relatórios">
+            <Button variant="secondary" onClick={() => setExportScope('filter')}>
               <Download size={16} aria-hidden="true" />
               Exportar
             </Button>
@@ -289,8 +292,7 @@ export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
               <button
                 type="button"
                 className={s.bulkBtn}
-                disabled
-                title="A exportação chega no marco de Relatórios"
+                onClick={() => setExportScope('selected')}
               >
                 Exportar seleção
               </button>
@@ -408,6 +410,29 @@ export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
           </div>
         )}
       </section>
+
+      {exportScope !== null && (
+        <ExportDialog
+          ctx={{
+            ws,
+            workspaceName: current.name,
+            userName: user.name,
+            alertPct: lookups.data?.settings.alert_pct ?? 70,
+          }}
+          params={params}
+          scope={exportScopeFor(params, lookups.data?.projects)}
+          scopeText={scopeText(params, lookups.data?.projects)}
+          filteredCount={total}
+          selectedIds={[...selected]}
+          selectedSum={
+            selectedCount > 0
+              ? sumMoney(rows.filter((r) => selected.has(r.id)).map((r) => r.amount_brl)).toString()
+              : null
+          }
+          defaultScope={exportScope}
+          onClose={() => setExportScope(null)}
+        />
+      )}
 
       <Dialog
         open={confirmIds !== null}

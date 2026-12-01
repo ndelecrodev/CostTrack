@@ -54,7 +54,10 @@ export async function listExpenses(ws: string, p: ListParams): Promise<ExpensePa
   if (p.project) q = q.eq('project_id', p.project)
   if (p.category) q = q.eq('category_id', p.category)
   if (p.status) q = q.eq('status_display', p.status)
-  const { from, to } = periodRange(p.period)
+  const custom = p.dateFrom !== undefined || p.dateTo !== undefined
+  const { from, to } = custom
+    ? { from: p.dateFrom ?? null, to: p.dateTo ?? null }
+    : periodRange(p.period)
   if (from) q = q.gte('occurred_on', from)
   if (to) q = q.lte('occurred_on', to)
   const search = sanitizeSearch(p.q)
@@ -294,4 +297,35 @@ export async function signedReceiptUrl(path: string, download?: string): Promise
     .createSignedUrl(path, 3600, download ? { download } : undefined)
   if (error) throw error
   return data.signedUrl
+}
+
+/** Rows for an explicit set of ids (the "selected" scope of the export), always inside one workspace. */
+export async function fetchExpensesByIds(ws: string, ids: string[]): Promise<ExpenseRow[]> {
+  const out: ExpenseRow[] = []
+  // Keep each request small enough for the URL.
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data, error } = await requireSupabase()
+      .from('expenses_view')
+      .select('*')
+      .eq('workspace_id', ws)
+      .in('id', ids.slice(i, i + 100))
+    if (error) throw error
+    out.push(...z.array(expenseRowSchema).parse(data))
+  }
+  return out
+}
+
+/** Temporary links for many receipts at once (used only when the person asks for links in the export). */
+export async function signedReceiptUrls(
+  paths: string[],
+  seconds: number,
+): Promise<Record<string, string>> {
+  if (paths.length === 0) return {}
+  const { data, error } = await requireSupabase()
+    .storage.from(BUCKET)
+    .createSignedUrls(paths, seconds)
+  if (error) throw error
+  const out: Record<string, string> = {}
+  for (const r of data) if (r.path && r.signedUrl) out[r.path] = r.signedUrl
+  return out
 }
