@@ -1,0 +1,87 @@
+:root,
+[data-theme='light'] {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --line: #e4e7ec;
+  --line-soft: #f2f4f7;
+  --line-strong: #d0d5dd;
+  --track: #eaecf0;
+  --text: #101828;
+  --text-label: #344054;
+  --text-2: #475467;
+  --text-3: #667085;
+  --text-4: #98a2b3;
+  --primary: #2547c0;
+  --primary-text: #2547c0;
+  --primary-strong: #1a2f7a;
+  --primary-soft: #eef2ff;
+  --primary-softer: #f5f8ff;
+  --primary-border: #c7d2fe;
+  --primary-pale: #e0e7ff;
+  --primary-disabled: #7c93e8;
+  --brand-bg: #16296b;
+  --on-primary: #ffffff;
+  --inverse-bg: #101828;
+  --ok: #067647;
+  --ok-bg: #ecfdf3;
+  --ok-border: #abefc6;
+  --warn: #b54708;
+  --warn-bg: #fffaeb;
+  --warn-border: #fedf89;
+  --err: #b42318;
+  --err-bg: #fef3f2;
+  --err-border: #fda29b;
+  --err-line: #d92d20;
+  --err-solid: #b42318;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --overlay: rgba(2, 6, 16, 0.55);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1220;
+  --surface: #121a2b;
+  --surface-2: #172036;
+  --line: #26324a;
+  --line-soft: #1d2740;
+  --line-strong: #3a4863;
+  --track: #26324a;
+  --text: #f2f4f7;
+  --text-label: #d0d5dd;
+  --text-2: #b4bccb;
+  --text-3: #94a0b5;
+  --text-4: #6f7b91;
+  --primary: #3556d0;
+  --primary-text: #8fa8ff;
+  --primary-strong: #b9c8ff;
+  --primary-soft: #1b2750;
+  --primary-softer: #162042;
+  --primary-border: #34479a;
+  --primary-pale: #2a3a78;
+  --primary-disabled: #3a4f9a;
+  --brand-bg: #16296b;
+  --on-primary: #ffffff;
+  --inverse-bg: #2b3a5c;
+  --ok: #47cd89;
+  --ok-bg: #0e2a20;
+  --ok-border: #1d5c43;
+  --warn: #fdb022;
+  --warn-bg: #2f2308;
+  --warn-border: #6b4a0e;
+  --err: #f97066;
+  --err-bg: #331412;
+  --err-border: #7a2a22;
+  --err-line: #f04438;
+  --err-solid: #d92d20;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --overlay: rgba(2, 6, 16, 0.55);
+  color-scheme: dark;
+}
+
+:root {
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 14px;
+  --font: 'Inter Variable', Inter, system-ui, sans-serif;
+}
