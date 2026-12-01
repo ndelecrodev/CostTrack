@@ -62,7 +62,12 @@ const lookups: Lookups = {
     { id: 'c2', name: 'Marketing', active: true },
   ],
   vendors: [{ id: 'v1', name: 'Vercel', default_currency: 'USD' }],
-  settings: { approval_required: true, approval_limit: '5000.00', default_usd_rate: '5.54' },
+  settings: {
+    approval_required: true,
+    approval_limit: '5000.00',
+    default_usd_rate: '5.54',
+    alert_pct: 70,
+  },
 }
 
 const row = (over: Partial<ExpenseRow> = {}): ExpenseRow => ({

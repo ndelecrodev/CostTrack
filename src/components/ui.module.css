@@ -551,3 +551,56 @@
 .pagerGap {
   color: var(--text-3);
 }
+
+/* UsageBar */
+.usage {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--track);
+  overflow: hidden;
+}
+.usageFill {
+  background: var(--primary);
+}
+.usageHot {
+  background: var(--warn);
+}
+.usagePay {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--primary) 0 3px,
+    var(--primary-border) 3px 7px
+  );
+}
+.usagePayHot {
+  background: repeating-linear-gradient(135deg, var(--warn) 0 3px, var(--warn-border) 3px 7px);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatchSolid {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--primary);
+}
+.swatchHatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--primary) 0 2px,
+    var(--primary-border) 2px 4px
+  );
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate, isISODate, periodRange, todayISO } from './dates'
+import { formatDate, formatPeriod, isISODate, periodRange, todayISO } from './dates'
 
 describe('dates', () => {
   it('formats ISO dates without time zone shifts', () => {
@@ -16,6 +16,13 @@ describe('dates', () => {
 
   it('builds today in local time', () => {
     expect(todayISO(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
+  })
+
+  it('formats project periods', () => {
+    expect(formatPeriod('2026-07-01', '2026-12-31')).toBe('jul – dez 2026')
+    expect(formatPeriod('2026-11-01', '2027-02-28')).toBe('nov 2026 – fev 2027')
+    expect(formatPeriod('2026-07-01', null)).toBe('a partir de jul 2026')
+    expect(formatPeriod(null, null)).toBe('')
   })
 
   it('computes period presets', () => {

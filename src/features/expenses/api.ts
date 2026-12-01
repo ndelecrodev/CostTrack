@@ -91,6 +91,7 @@ const lookupsSchema = z.object({
     approval_required: z.boolean(),
     approval_limit: money,
     default_usd_rate: money,
+    alert_pct: z.number(),
   }),
 })
 
@@ -105,7 +106,7 @@ export async function fetchLookups(ws: string): Promise<Lookups> {
     sb.from('vendors').select('id,name,default_currency').eq('workspace_id', ws).order('name'),
     sb
       .from('workspace_settings')
-      .select('approval_required,approval_limit,default_usd_rate')
+      .select('approval_required,approval_limit,default_usd_rate,alert_pct')
       .eq('workspace_id', ws)
       .single(),
   ])

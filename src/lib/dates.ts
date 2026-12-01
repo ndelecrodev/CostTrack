@@ -25,6 +25,22 @@ export function todayISO(now: Date = new Date()): string {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
 
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+/** "jul – dez 2026", "nov 2026 – fev 2027", "a partir de jul 2026" or "" for open projects. */
+export function formatPeriod(start: string | null, end: string | null): string {
+  const parse = (v: string | null) => {
+    const m = v ? ISO.exec(v) : null
+    return m ? { y: m[1] ?? '', mo: MONTHS[Number(m[2]) - 1] ?? '' } : null
+  }
+  const a = parse(start)
+  const b = parse(end)
+  if (a && b) return a.y === b.y ? `${a.mo} – ${b.mo} ${a.y}` : `${a.mo} ${a.y} – ${b.mo} ${b.y}`
+  if (a) return `a partir de ${a.mo} ${a.y}`
+  if (b) return `até ${b.mo} ${b.y}`
+  return ''
+}
+
 export type PeriodPreset = 'todos' | 'mes' | '3m' | 'ano'
 
 export const PERIOD_LABEL: Record<PeriodPreset, string> = {

@@ -21,6 +21,18 @@ export function formatBRL(value: MoneyInput): string {
   return brl.format(cents.toNumber()).replace(/\u00a0/g, ' ')
 }
 
+/** part / total as a percentage with one decimal (0 when the total is 0). Exact decimal math. */
+export function percentOf(part: MoneyInput, total: MoneyInput): Decimal {
+  const t = toDecimal(total)
+  if (t.isZero()) return new Decimal(0)
+  return toDecimal(part).div(t).times(100).toDecimalPlaces(1, Decimal.ROUND_HALF_UP)
+}
+
+/** "72,0%" */
+export function formatPct(value: MoneyInput): string {
+  return `${toDecimal(value).toFixed(1).replace('.', ',')}%`
+}
+
 /** Parses an exchange rate such as "5,54" or "5.5412" (up to 4 decimals). Returns null when invalid. */
 export function parseRate(input: string): Decimal | null {
   const cleaned = input.trim()

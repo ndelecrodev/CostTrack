@@ -4,6 +4,8 @@ import { NewPasswordPage } from '@/features/auth/NewPasswordPage'
 import { RecoverPage } from '@/features/auth/RecoverPage'
 import { ApprovalsPage } from '@/features/approvals/ApprovalsPage'
 import { ExpensesPage } from '@/features/expenses/ExpensesPage'
+import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage'
+import { ProjectsPage } from '@/features/projects/ProjectsPage'
 import { SpacesPage } from '@/features/workspaces/SpacesPage'
 import { ForbiddenScreen, NotFoundScreen, SessionExpiredScreen } from './ErrorScreens'
 import {
@@ -55,7 +57,10 @@ export function AppRoutes() {
               <Route path="lancamentos/:id" element={<ExpensesPage mode="edit" />} />
               <Route path="lancamentos/:id/comprovante" element={<ExpensesPage mode="receipt" />} />
               <Route path="aprovacoes" element={<ApprovalsPage />} />
-              <Route path="projetos" element={<PagePlaceholder title="Projetos" />} />
+              <Route path="projetos" element={<ProjectsPage />} />
+              `n <Route path="projetos/novo" element={<ProjectsPage mode="new" />} />
+              `n <Route path="projetos/:id" element={<ProjectDetailPage />} />
+              `n <Route path="projetos/:id/editar" element={<ProjectDetailPage mode="edit" />} />
               <Route path="relatorios" element={<PagePlaceholder title="Relatórios" />} />
               <Route path="equipe" element={<PagePlaceholder title="Equipe" />} />
               <Route
