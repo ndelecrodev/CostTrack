@@ -3,10 +3,10 @@ import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from './Shell'
 
 /** Temporary body for screens that arrive in later milestones. */
-export function PagePlaceholder({ title }: { title: string }) {
+export function PagePlaceholder({ title, eyebrow }: { title: string; eyebrow?: string }) {
   return (
     <>
-      <PageHeader title={title} />
+      <PageHeader title={title} eyebrow={eyebrow} />
       <EmptyState
         icon={<Construction size={24} />}
         title="Em construção"

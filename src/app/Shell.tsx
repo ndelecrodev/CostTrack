@@ -5,6 +5,7 @@ import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/config'
 import { BrandMark } from '@/components/BrandMark'
 import { Icon } from '@/components/Icon'
 import { useModal } from '@/components/useModal'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { THEME_CYCLE, useTheme, type ThemePreference } from '@/lib/theme'
 import { workspaceColor } from '@/features/workspaces/avatar'
 import { useOptionalWorkspace, useWorkspace } from '@/features/workspaces/WorkspaceContext'
@@ -28,6 +29,7 @@ function pendingFor(key: NavKey, pending: number): number {
 
 function Sidebar() {
   const { user, current } = useWorkspace()
+  const { signOut } = useAuth()
   const { theme, setTheme } = useTheme()
   const items = sidebarItems(current.role, current.id, current.name)
   return (
@@ -97,9 +99,14 @@ function Sidebar() {
               </span>
             </span>
           </Link>
-          <Link to="/entrar" className={s.iconLink} aria-label="Sair da conta">
+          <button
+            type="button"
+            className={s.iconLink}
+            aria-label="Sair da conta"
+            onClick={() => void signOut()}
+          >
             <LogOut size={20} aria-hidden="true" />
-          </Link>
+          </button>
         </div>
       </div>
     </nav>
@@ -108,6 +115,7 @@ function Sidebar() {
 
 function MobileChrome() {
   const { user, current } = useWorkspace()
+  const { signOut } = useAuth()
   const { theme, cycle } = useTheme()
   const [more, setMore] = useState(false)
   const location = useLocation()
@@ -169,10 +177,17 @@ function MobileChrome() {
                 {i.label}
               </Link>
             ))}
-            <Link to="/entrar" className={`${s.sheetItem} ${s.sheetDanger}`} onClick={closeMore}>
+            <button
+              type="button"
+              className={`${s.sheetItem} ${s.sheetDanger}`}
+              onClick={() => {
+                closeMore()
+                void signOut()
+              }}
+            >
               <Icon path={ICON_PATHS.sair} size={22} />
               Sair da conta
-            </Link>
+            </button>
           </div>
         </div>
       )}
@@ -234,23 +249,29 @@ interface PageHeaderProps {
   title: string
   subtitle?: string
   actions?: ReactNode
+  /** Plain-text eyebrow for platform screens (e.g. "Plataforma"); replaces the workspace name. */
+  eyebrow?: string
 }
 
 /** Page title with the workspace eyebrow (always shows which workspace is open). */
-export function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, actions, eyebrow }: PageHeaderProps) {
   const current = useOptionalWorkspace()?.current
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, justifyContent: 'space-between' }}>
       <div className={s.pageHead}>
-        {current && (
-          <span className={s.eyebrow}>
-            <span
-              className={s.eyebrowDot}
-              style={{ background: workspaceColor(current.id) }}
-              aria-hidden="true"
-            />
-            {current.name}
-          </span>
+        {eyebrow ? (
+          <span className={s.eyebrow}>{eyebrow}</span>
+        ) : (
+          current && (
+            <span className={s.eyebrow}>
+              <span
+                className={s.eyebrowDot}
+                style={{ background: workspaceColor(current.id) }}
+                aria-hidden="true"
+              />
+              {current.name}
+            </span>
+          )
         )}
         <h1 className={s.title}>{title}</h1>
         {subtitle && <p className={s.subtitle}>{subtitle}</p>}

@@ -7,6 +7,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import { ToastProvider } from '@/components/Toast'
 import { watchSystemTheme } from '@/lib/theme'
+import { AuthProvider } from '@/features/auth/AuthProvider'
 import { ErrorBoundary } from './app/ErrorBoundary'
 import { AppRoutes } from './app/router'
 
@@ -24,9 +25,11 @@ createRoot(root).render(
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <ToastProvider>
-          <HashRouter>
-            <AppRoutes />
-          </HashRouter>
+          <AuthProvider>
+            <HashRouter>
+              <AppRoutes />
+            </HashRouter>
+          </AuthProvider>
         </ToastProvider>
       </QueryClientProvider>
     </ErrorBoundary>
