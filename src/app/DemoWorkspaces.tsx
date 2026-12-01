@@ -22,9 +22,7 @@ export function DemoWorkspaceRoute() {
   const current = DEMO_WORKSPACES.find((w) => w.id === ws)
   if (!current) return <NotFoundScreen home="/portfolio" />
   return (
-    <WorkspaceContextProvider
-      value={{ user: DEMO_USER, workspaces: DEMO_WORKSPACES, current }}
-    >
+    <WorkspaceContextProvider value={{ user: DEMO_USER, workspaces: DEMO_WORKSPACES, current }}>
       <Outlet />
     </WorkspaceContextProvider>
   )

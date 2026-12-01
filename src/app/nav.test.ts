@@ -39,8 +39,18 @@ describe('navigation by role', () => {
   })
 
   it('mobile tabs swap approvals for reports for leitor', () => {
-    expect(keys(mobileTabs('leitor', 'w'))).toEqual(['dashboard', 'lancamentos', 'projetos', 'relatorios'])
-    expect(keys(mobileTabs('admin', 'w'))).toEqual(['dashboard', 'lancamentos', 'aprovacoes', 'projetos'])
+    expect(keys(mobileTabs('leitor', 'w'))).toEqual([
+      'dashboard',
+      'lancamentos',
+      'projetos',
+      'relatorios',
+    ])
+    expect(keys(mobileTabs('admin', 'w'))).toEqual([
+      'dashboard',
+      'lancamentos',
+      'aprovacoes',
+      'projetos',
+    ])
   })
 
   it('"Mais" sheet respects role', () => {

@@ -170,7 +170,13 @@ export function WorkspaceSwitcherMobile() {
             onClick={close}
             tabIndex={-1}
           />
-          <div ref={ref} className={s.sheet} role="dialog" aria-modal="true" aria-label="Espaços de trabalho">
+          <div
+            ref={ref}
+            className={s.sheet}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Espaços de trabalho"
+          >
             <span className={s.grip} aria-hidden="true" />
             <span className={s.sheetTitle}>Trocar de espaço de trabalho</span>
             <WorkspaceList onDone={close} mobile />

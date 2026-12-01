@@ -92,7 +92,9 @@ function Sidebar() {
             </span>
             <span className={s.userText}>
               <span className={s.wsName}>{user.name}</span>
-              <span className={s.wsRole}>{user.isOwner ? 'Proprietário' : ROLE_LABEL[current.role]}</span>
+              <span className={s.wsRole}>
+                {user.isOwner ? 'Proprietário' : ROLE_LABEL[current.role]}
+              </span>
             </span>
           </Link>
           <Link to="/entrar" className={s.iconLink} aria-label="Sair da conta">
@@ -118,7 +120,11 @@ function MobileChrome() {
   return (
     <>
       <header className={s.mobileBar}>
-        <Link to="/portfolio" className={s.mobileBrand} aria-label={`${PRODUCT_NAME}, ir para o portfólio`}>
+        <Link
+          to="/portfolio"
+          className={s.mobileBrand}
+          aria-label={`${PRODUCT_NAME}, ir para o portfólio`}
+        >
           <BrandMark size={24} />
         </Link>
         <WorkspaceSwitcherMobile />
@@ -131,7 +137,10 @@ function MobileChrome() {
           <Icon path={THEME_META[theme].icon} />
         </button>
         <Link to="/perfil" className={s.iconLink} aria-label="Meu perfil">
-          <span className={s.userAvatar} style={{ width: 34, height: 34, flexBasis: 34, fontSize: 12 }}>
+          <span
+            className={s.userAvatar}
+            style={{ width: 34, height: 34, flexBasis: 34, fontSize: 12 }}
+          >
             {user.initials}
           </span>
         </Link>
@@ -146,7 +155,13 @@ function MobileChrome() {
             onClick={closeMore}
             tabIndex={-1}
           />
-          <div ref={sheetRef} className={s.sheet} role="dialog" aria-modal="true" aria-label="Mais opções">
+          <div
+            ref={sheetRef}
+            className={s.sheet}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mais opções"
+          >
             <span className={s.grip} aria-hidden="true" />
             {extras.map((i) => (
               <Link key={i.key} to={i.to} className={s.sheetItem} onClick={closeMore}>

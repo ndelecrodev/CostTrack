@@ -88,7 +88,8 @@ export function moreItems(role: Role, wsId: string): NavItem[] {
     { key: 'portfolio', label: 'Portfólio (todos os espaços)', to: '/portfolio' },
     { key: 'espacos', label: 'Espaços de trabalho', to: '/espacos' },
   ]
-  if (role !== 'leitor') items.push({ key: 'relatorios', label: 'Relatórios', to: `${base}/relatorios` })
+  if (role !== 'leitor')
+    items.push({ key: 'relatorios', label: 'Relatórios', to: `${base}/relatorios` })
   if (role === 'admin') {
     items.push({ key: 'equipe', label: 'Equipe', to: `${base}/equipe` })
     items.push({ key: 'config', label: 'Configurações', to: `${base}/configuracoes/categorias` })

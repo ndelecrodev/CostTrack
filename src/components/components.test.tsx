@@ -11,7 +11,14 @@ describe('Dialog', () => {
   it('focuses Cancelar first and closes on Escape', async () => {
     const onClose = vi.fn()
     render(
-      <Dialog open title="Excluir" onClose={onClose} onConfirm={() => undefined} confirmLabel="Excluir" danger>
+      <Dialog
+        open
+        title="Excluir"
+        onClose={onClose}
+        onConfirm={() => undefined}
+        confirmLabel="Excluir"
+        danger
+      >
         Tem certeza?
       </Dialog>,
     )
@@ -22,7 +29,13 @@ describe('Dialog', () => {
 
   it('renders nothing when closed', () => {
     render(
-      <Dialog open={false} title="x" onClose={() => undefined} onConfirm={() => undefined} confirmLabel="ok">
+      <Dialog
+        open={false}
+        title="x"
+        onClose={() => undefined}
+        onConfirm={() => undefined}
+        confirmLabel="ok"
+      >
         x
       </Dialog>,
     )
