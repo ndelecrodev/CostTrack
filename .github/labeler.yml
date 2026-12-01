@@ -14,5 +14,3 @@ test:
   - head-branch: ['^test/']
 chore:
   - head-branch: ['^chore/', '^ci/', '^build/', '^style/']
-dependencies:
-  - head-branch: ['^dependabot/']
