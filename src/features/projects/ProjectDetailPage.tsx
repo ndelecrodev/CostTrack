@@ -87,10 +87,10 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
           .join(' · ')}
         actions={
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-start' }}>
-            <Button variant="secondary" disabled title="A exportação chega no marco de Relatórios">
+            <Link to={`/e/${ws}/relatorios?projeto=${p.id}`} className={`${b.btn} ${b.secondary}`}>
               <Download size={16} aria-hidden="true" />
               Exportar
-            </Button>
+            </Link>
             {mayEdit && (
               <Link to={`/e/${ws}/projetos/${p.id}/editar`} className={`${b.btn} ${b.secondary}`}>
                 Editar projeto

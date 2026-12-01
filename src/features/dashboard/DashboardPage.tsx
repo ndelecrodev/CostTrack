@@ -184,10 +184,13 @@ export function DashboardPage() {
                 </option>
               ))}
             </select>
-            <Button variant="secondary" disabled title="A exportação chega no marco de Relatórios">
+            <Link
+              to={`/e/${ws}/relatorios?de=${range.from ?? ''}&ate=${range.to ?? ''}${project ? `&projeto=${project}` : ''}`}
+              className={`${b.btn} ${b.secondary}`}
+            >
               <Download size={16} aria-hidden="true" />
               Exportar
-            </Button>
+            </Link>
             {mayCreate && (
               <Link to={`/e/${ws}/lancamentos/novo`} className={`${b.btn} ${b.primary}`}>
                 <Plus size={16} aria-hidden="true" />

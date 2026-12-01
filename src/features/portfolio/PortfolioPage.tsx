@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AlertTriangle, Download } from 'lucide-react'
 import { PageHeader } from '@/app/Shell'
@@ -7,12 +7,15 @@ import { Button } from '@/components/Button'
 import { Skeleton } from '@/components/Skeleton'
 import { StackedBarChart, type ChartSeries } from '@/components/StackedBarChart'
 import { StatusChip } from '@/components/StatusChip'
+import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
-import { PERIOD_LABEL, periodRange, type PeriodPreset } from '@/lib/dates'
+import { PERIOD_LABEL, formatDate, periodRange, type PeriodPreset } from '@/lib/dates'
+import { portfolioFileName, saveBlob } from '@/lib/export/files'
 import { friendlyError } from '@/lib/errors'
 import { formatBRL, formatPct, percentOf, sumMoney, toDecimal } from '@/lib/money'
 import { DASHBOARD_PERIODS, monthLabel, spansYears } from '@/features/dashboard/labels'
 import { workspaceColor, workspaceInitials } from '@/features/workspaces/avatar'
+import { useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import { rememberWorkspace } from '@/features/workspaces/gate'
 import type { OverviewRow } from './api'
 import { useOverview, useSpaceMonths, useThresholds } from './hooks'
@@ -76,6 +79,42 @@ export function PortfolioPage() {
     if (value === 'ano') next.delete('periodo')
     else next.set('periodo', value)
     setParams(next, { replace: true })
+  }
+
+  const { user } = useWorkspace()
+  const toast = useToast()
+  const [exporting, setExporting] = useState(false)
+
+  /** One Excel file with the same numbers as the screen: Resumo and Espaços. */
+  async function exportPortfolio() {
+    setExporting(true)
+    try {
+      const { buildPortfolioWorkbook, workbookToBlob } = await import('@/lib/export/excel')
+      const range = periodRange(period)
+      const wb = await buildPortfolioWorkbook({
+        generatedBy: user.name,
+        generatedAt: new Date(),
+        periodLabel: `${formatDate(range.from)} a ${formatDate(range.to)}`,
+        alertPct: DEFAULT_ALERT,
+        spaces: rows.map((r) => ({
+          name: r.workspace_name,
+          role: ROLE_LABEL[r.my_role],
+          orcamento: r.orcamento,
+          realizado: r.realizado,
+          aPagar: r.a_pagar,
+          atrasados: r.atrasados_qtd,
+          emAprovacao: r.em_aprovacao_qtd,
+          projetos: r.projetos_qtd,
+        })),
+      })
+      const name = portfolioFileName()
+      saveBlob(await workbookToBlob(wb), name)
+      toast.show(`${name} baixado.`)
+    } catch (err) {
+      toast.show(friendlyError(err))
+    } finally {
+      setExporting(false)
+    }
   }
 
   const alertOf = (id: string) => thresholds.data?.[id] ?? DEFAULT_ALERT
@@ -157,7 +196,12 @@ export function PortfolioPage() {
                 </option>
               ))}
             </select>
-            <Button variant="secondary" disabled title="A exportação chega no marco de Relatórios">
+            <Button
+              variant="secondary"
+              loading={exporting}
+              disabled={!overview.isSuccess || rows.length === 0}
+              onClick={() => void exportPortfolio()}
+            >
               <Download size={16} aria-hidden="true" />
               Exportar
             </Button>
