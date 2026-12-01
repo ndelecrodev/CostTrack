@@ -52,8 +52,7 @@ function WorkspaceList({ onDone, mobile }: ListProps) {
           <Link
             key={w.id}
             to={`/e/${w.id}`}
-            role="option"
-            aria-selected={isCurrent}
+            aria-current={isCurrent ? 'true' : undefined}
             className={`${s.wsOption} ${isCurrent ? s.wsOptionCurrent : ''}`}
             onClick={() => {
               select(w.id)
@@ -94,6 +93,7 @@ export function WorkspaceSwitcherDesktop() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const labelId = useId()
   const curId = useId()
+  const popId = useId()
 
   useEffect(() => {
     if (!open) return
@@ -117,8 +117,8 @@ export function WorkspaceSwitcherDesktop() {
       <button
         type="button"
         className={s.switchBtn}
-        aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls={popId}
         aria-labelledby={`${labelId} ${curId}`}
         onClick={() => setOpen((v) => !v)}
       >
@@ -130,7 +130,7 @@ export function WorkspaceSwitcherDesktop() {
         <Icon path={SWAP_ICON} size={18} />
       </button>
       {open && (
-        <div className={s.popover} role="listbox" aria-label="Espaços de trabalho">
+        <div id={popId} className={s.popover} role="group" aria-label="Espaços de trabalho">
           <span className={s.popTitle}>Trocar de espaço</span>
           <WorkspaceList onDone={() => setOpen(false)} />
         </div>
