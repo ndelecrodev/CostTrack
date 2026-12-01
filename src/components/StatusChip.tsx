@@ -10,12 +10,12 @@ const MAP: Record<ExpenseStatus, { label: string; cls: string }> = {
   recusado: { label: 'Recusado', cls: s.chip_err ?? '' },
 }
 
-export function StatusChip({ status }: { status: ExpenseStatus }) {
+export function StatusChip({ status, label: custom }: { status: ExpenseStatus; label?: string }) {
   const { label, cls } = MAP[status]
   return (
     <span className={`${s.chip} ${cls}`}>
       <span className={s.dot} aria-hidden="true" />
-      {label}
+      {custom ?? label}
     </span>
   )
 }
