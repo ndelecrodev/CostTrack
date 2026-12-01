@@ -48,3 +48,29 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-placeholder
+
+  e2e:
+    name: fluxos, acessibilidade e teclado
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixa o código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instala o Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Instala as dependências
+        run: npm ci
+
+      - name: Instala o navegador de teste
+        run: npx playwright install --with-deps chromium
+
+      # O backend é simulado (e2e/support/mock-api.ts); nenhuma chave real é usada.
+      - name: Testes de ponta a ponta
+        run: npm run test:e2e

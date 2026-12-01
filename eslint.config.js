@@ -24,4 +24,9 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ['e2e/**/*.mjs', 'playwright.config.ts'],
+    languageOptions: { globals: globals.node },
+    rules: { 'no-console': 'off' },
+  },
 )
