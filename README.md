@@ -103,7 +103,7 @@ As regras completas ficam no banco (RLS e funções). A interface apenas esconde
 
 ## Como rodar
 
-Pré-requisitos: Node.js LTS e um projeto Supabase com os scripts SQL de `supabase/` já aplicados.
+Pré-requisitos: Node.js LTS e um projeto Supabase com o banco já configurado. Os scripts SQL são mantidos fora deste repositório, por segurança.
 
 ```powershell
 npm install
@@ -148,7 +148,6 @@ CostTrack/
 │   ├── lib/          Cliente Supabase, dinheiro, datas, tema e exportação
 │   ├── components/   Componentes de interface
 │   └── styles/       Tokens e estilos base
-├── supabase/         Esquema, funções, políticas e armazenamento (SQL)
 ├── public/           Marca, favicons e ícones
 └── .github/          Workflow de deploy
 ```
