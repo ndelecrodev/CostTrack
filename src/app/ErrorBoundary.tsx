@@ -1,4 +1,4 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { Component, type ReactNode } from 'react'
 import { UnexpectedErrorScreen } from './ErrorScreens'
 
 interface Props {
@@ -25,9 +25,9 @@ export class ErrorBoundary extends Component<Props, State> {
     return { code: makeReferenceCode() }
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo): void {
+  componentDidCatch(error: Error): void {
     // Only the reference code and error name are logged: no user data.
-    console.error('Unexpected error', this.state.code, error.name, info.componentStack?.length)
+    console.error('Unexpected error', this.state.code, error.name)
   }
 
   render() {
