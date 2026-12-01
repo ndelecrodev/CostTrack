@@ -8,3 +8,4 @@ dist/
 *.log
 supabase/
 .githooks/
+CLAUDE.md
