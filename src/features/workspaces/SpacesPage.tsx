@@ -124,18 +124,16 @@ export function SpacesPage({ newOpen = false }: { newOpen?: boolean }) {
                   <Link
                     to={`/e/${space.id}`}
                     className={`${b.btn} ${b.primary}`}
-                    aria-label={`Abrir ${space.name}`}
                     onClick={() => rememberWorkspace(space.id)}
                   >
-                    Abrir espaço
+                    Abrir espaço<span className="sr-only"> {space.name}</span>
                   </Link>
                   {space.role === 'admin' && (
                     <Link
                       to={`/e/${space.id}/configuracoes/espaco`}
                       className={`${b.btn} ${b.secondary}`}
-                      aria-label={`Configurar ${space.name}`}
                     >
-                      Configurar
+                      Configurar<span className="sr-only"> {space.name}</span>
                     </Link>
                   )}
                 </div>

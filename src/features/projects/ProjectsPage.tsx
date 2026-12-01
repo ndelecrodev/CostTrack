@@ -117,60 +117,62 @@ export function ProjectsPage({ mode = 'list' }: { mode?: 'list' | 'new' }) {
         ]}
       />
 
-      {projects.isPending ? (
-        <div className={s.grid} aria-busy="true" role="status" aria-label="Carregando projetos">
-          <Skeleton height={240} />
-          <Skeleton height={240} />
-        </div>
-      ) : projects.isError ? (
-        <div role="alert">
-          <p className={b.error}>{friendlyError(projects.error)}</p>
-          <Button variant="secondary" onClick={() => void projects.refetch()}>
-            Tentar de novo
-          </Button>
-        </div>
-      ) : shown.length === 0 ? (
-        <EmptyState
-          icon={<FolderOpen size={24} />}
-          title={tab === 'ativos' ? 'Nenhum projeto ativo' : 'Nenhum projeto arquivado'}
-          text={
-            tab === 'ativos'
-              ? 'Cadastre um projeto com o orçamento para acompanhar o que foi gasto.'
-              : 'Projetos arquivados ficam aqui, só para consulta.'
-          }
-          action={
-            tab === 'ativos' && mayEdit ? (
-              <Link to={`/e/${ws}/projetos/novo`} className={`${b.btn} ${b.primary}`}>
-                Novo projeto
-              </Link>
-            ) : undefined
-          }
-        />
-      ) : tab === 'ativos' ? (
-        <section aria-label="Lista de projetos" className={s.grid}>
-          {shown.map((p) => (
-            <ProjectCard key={p.id} ws={ws} p={p} alertAt={alertAt} />
-          ))}
-        </section>
-      ) : (
-        <section aria-label="Projetos arquivados" style={{ display: 'grid', gap: 12 }}>
-          {shown.map((p) => (
-            <div key={p.id} className={s.archivedRow}>
-              <div className={s.archivedInfo}>
-                <div className={s.strong}>{p.name}</div>
-                <div className={s.sub}>
-                  {formatPeriod(p.startDate, p.endDate) || 'Sem período'} · orçamento{' '}
-                  {formatBRL(p.budget)}
+      <div role="tabpanel" id={`tab-panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+        {projects.isPending ? (
+          <div className={s.grid} aria-busy="true" role="status" aria-label="Carregando projetos">
+            <Skeleton height={240} />
+            <Skeleton height={240} />
+          </div>
+        ) : projects.isError ? (
+          <div role="alert">
+            <p className={b.error}>{friendlyError(projects.error)}</p>
+            <Button variant="secondary" onClick={() => void projects.refetch()}>
+              Tentar de novo
+            </Button>
+          </div>
+        ) : shown.length === 0 ? (
+          <EmptyState
+            icon={<FolderOpen size={24} />}
+            title={tab === 'ativos' ? 'Nenhum projeto ativo' : 'Nenhum projeto arquivado'}
+            text={
+              tab === 'ativos'
+                ? 'Cadastre um projeto com o orçamento para acompanhar o que foi gasto.'
+                : 'Projetos arquivados ficam aqui, só para consulta.'
+            }
+            action={
+              tab === 'ativos' && mayEdit ? (
+                <Link to={`/e/${ws}/projetos/novo`} className={`${b.btn} ${b.primary}`}>
+                  Novo projeto
+                </Link>
+              ) : undefined
+            }
+          />
+        ) : tab === 'ativos' ? (
+          <section aria-label="Lista de projetos" className={s.grid}>
+            {shown.map((p) => (
+              <ProjectCard key={p.id} ws={ws} p={p} alertAt={alertAt} />
+            ))}
+          </section>
+        ) : (
+          <section aria-label="Projetos arquivados" style={{ display: 'grid', gap: 12 }}>
+            {shown.map((p) => (
+              <div key={p.id} className={s.archivedRow}>
+                <div className={s.archivedInfo}>
+                  <div className={s.strong}>{p.name}</div>
+                  <div className={s.sub}>
+                    {formatPeriod(p.startDate, p.endDate) || 'Sem período'} · orçamento{' '}
+                    {formatBRL(p.budget)}
+                  </div>
                 </div>
+                <StatusChip status="recusado" label="Arquivado" />
+                <Link to={`/e/${ws}/projetos/${p.id}`} className={`${b.btn} ${b.secondary}`}>
+                  Abrir
+                </Link>
               </div>
-              <StatusChip status="recusado" label="Arquivado" />
-              <Link to={`/e/${ws}/projetos/${p.id}`} className={`${b.btn} ${b.secondary}`}>
-                Abrir
-              </Link>
-            </div>
-          ))}
-        </section>
-      )}
+            ))}
+          </section>
+        )}
+      </div>
 
       {mode === 'new' && mayEdit && (
         <ProjectFormDrawer

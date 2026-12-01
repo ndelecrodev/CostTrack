@@ -362,7 +362,12 @@ export function PortfolioPage() {
           </p>
         ) : (
           <>
-            <div className={s.tableWrap}>
+            <div
+              className={s.tableWrap}
+              tabIndex={0}
+              role="region"
+              aria-label="Tabela com rolagem horizontal"
+            >
               <table className={s.table}>
                 <caption className="sr-only">
                   Espaços de que você participa, com orçamento e uso

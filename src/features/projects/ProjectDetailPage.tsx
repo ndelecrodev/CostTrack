@@ -152,7 +152,12 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
               projeto”.
             </p>
           ) : (
-            <div className={s.tableWrap}>
+            <div
+              className={s.tableWrap}
+              tabIndex={0}
+              role="region"
+              aria-label="Tabela com rolagem horizontal"
+            >
               <table className={s.table}>
                 <caption className="sr-only">
                   Orçamento e realizado por categoria neste projeto
@@ -224,7 +229,12 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
         ) : expenses.data.rows.length === 0 ? (
           <p className={s.dim}>Nenhum lançamento neste projeto ainda.</p>
         ) : (
-          <div className={s.tableWrap}>
+          <div
+            className={s.tableWrap}
+            tabIndex={0}
+            role="region"
+            aria-label="Tabela com rolagem horizontal"
+          >
             <table className={s.table}>
               <caption className="sr-only">Últimos lançamentos do projeto</caption>
               <thead>
