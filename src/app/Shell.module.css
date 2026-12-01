@@ -1,6 +1,24 @@
 .root {
   min-height: 100vh;
 }
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+.main:focus {
+  outline: none;
+}
 
 /* ---------- Desktop sidebar ---------- */
 .sidebar {

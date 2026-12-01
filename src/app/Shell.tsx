@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/config'
@@ -192,13 +192,22 @@ function MobileChrome() {
   )
 }
 
+/** HashRouter owns the URL hash, so the skip link focuses <main> instead of jumping to an anchor. */
+function focusMain(e: MouseEvent<HTMLAnchorElement>) {
+  e.preventDefault()
+  document.getElementById('conteudo')?.focus()
+}
+
 /** Layout for every workspace-scoped screen. */
 export function Shell() {
   return (
     <div className={s.root}>
+      <a href="#conteudo" className={s.skip} onClick={focusMain}>
+        Pular para o conteúdo
+      </a>
       <Sidebar />
       <MobileChrome />
-      <main className={s.main} id="conteudo">
+      <main className={s.main} id="conteudo" tabIndex={-1}>
         <OfflineBanner />
         <Outlet />
       </main>
