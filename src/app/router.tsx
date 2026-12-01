@@ -20,8 +20,9 @@ import {
   RequireAuth,
   WorkspaceRoute,
 } from './guards'
+import { ActivityPage } from '@/features/activity/ActivityPage'
+import { ProfilePage } from '@/features/profile/ProfilePage'
 import { SettingsPage } from '@/features/settings/SettingsPage'
-import { PagePlaceholder } from './PagePlaceholder'
 import { Shell } from './Shell'
 
 export function AppRoutes() {
@@ -46,7 +47,7 @@ export function AppRoutes() {
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/espacos" element={<SpacesPage />} />
               <Route path="/espacos/novo" element={<SpacesPage newOpen />} />
-              <Route path="/perfil" element={<PagePlaceholder title="Perfil" eyebrow="Conta" />} />
+              <Route path="/perfil" element={<ProfilePage />} />
             </Route>
           </Route>
 
@@ -67,7 +68,7 @@ export function AppRoutes() {
               <Route path="equipe" element={<TeamPage />} />
               <Route path="equipe/adicionar" element={<TeamPage mode="add" />} />
               <Route path="configuracoes/:aba" element={<SettingsPage />} />
-              <Route path="atividade" element={<PagePlaceholder title="Registro de atividade" />} />
+              <Route path="atividade" element={<ActivityPage />} />
               <Route path="*" element={<NotFoundScreen />} />
             </Route>
           </Route>
