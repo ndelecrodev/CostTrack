@@ -12,8 +12,6 @@ permissions:
 jobs:
   label:
     name: label pela branch
-    # PRs do Dependabot recebem token somente leitura; o prefixo dependabot/ cobre o label depois do merge.
-    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
