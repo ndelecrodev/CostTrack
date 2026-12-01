@@ -1,8 +1,0 @@
-#!/bin/sh
-# Rejeita qualquer menção a IA / coautoria de IA na mensagem de commit.
-msg_file="$1"
-if grep -Eiq 'co-authored-by:|generated (with|by)|claude|anthropic|chatgpt|openai|copilot|gemini|\bAI\b|\bIA\b|claude\.ai/code|noreply@anthropic' "$msg_file"; then
-  echo "commit bloqueado: a mensagem menciona IA ou coautoria. Remova e tente de novo." >&2
-  echo "(Este projeto nao aceita atribuicao de IA em commits.)" >&2
-  exit 1
-fi

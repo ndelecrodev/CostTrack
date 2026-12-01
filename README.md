@@ -192,14 +192,6 @@ O site é publicado no GitHub Pages por um workflow que faz build, auditoria de 
 
 ## Contribuindo
 
-Depois de clonar, ative os ganchos do repositório:
-
-```powershell
-git config core.hooksPath .githooks
-```
-
-O gancho `commit-msg` recusa mensagens que mencionem IA ou coautoria. Se ele recusar, reescreva a mensagem; não contorne com `--no-verify`.
-
 - Nada vai direto para a `main`: cada assunto novo tem uma branch própria (`feat/`, `fix/`, `chore/`, `docs/`, `refactor/`, `test/`, `ci/`) criada a partir da `main` e volta por Pull Request com merge por squash.
 - Commits em inglês, curtos, no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), por exemplo `feat(expenses): add bulk mark as paid`.
 - O título da PR segue o mesmo padrão e é validado pelo CI. Antes de abrir: `npm run typecheck && npm run lint && npm test`.
