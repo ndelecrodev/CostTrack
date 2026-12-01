@@ -1,0 +1,240 @@
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary-strong);
+  font-size: 14px;
+  line-height: 21px;
+}
+.note svg {
+  flex: 0 0 20px;
+  margin-top: 1px;
+}
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.panel {
+  flex: 2 1 560px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th {
+  padding: 12px 8px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 20px;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 20px;
+  text-align: right;
+}
+.table td {
+  padding: 0 8px;
+  height: 68px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.name {
+  font-weight: 600;
+}
+.mail {
+  font-size: 13px;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+.roleSel {
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-label);
+  font: 500 14px var(--font);
+}
+.roleSel:disabled {
+  color: var(--text-3);
+  background: var(--surface-2);
+}
+.dim {
+  color: var(--text-2);
+}
+.side {
+  flex: 1 1 300px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.roleHelp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.roleName {
+  font-size: 14px;
+  font-weight: 600;
+}
+.roleText {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+.cards {
+  display: none;
+  padding: 8px 16px 16px;
+}
+.card {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cardRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* drawer */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.stepNum {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.stepTitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+.stepText {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-2);
+}
+.hint {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text-label);
+  font-size: 13px;
+  line-height: 19px;
+}
+.hint svg {
+  flex: 0 0 18px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.formBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 899.98px) {
+  .tableWrap {
+    display: none;
+  }
+  .cards {
+    display: block;
+  }
+}
+@media (max-width: 620px) {
+  .formFoot {
+    flex-direction: column-reverse;
+  }
+  .formFoot > * {
+    width: 100%;
+  }
+}

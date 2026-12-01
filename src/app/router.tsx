@@ -9,6 +9,7 @@ import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage'
 import { ProjectsPage } from '@/features/projects/ProjectsPage'
 import { PortfolioPage } from '@/features/portfolio/PortfolioPage'
 import { ReportsPage } from '@/features/reports/ReportsPage'
+import { TeamPage } from '@/features/team/TeamPage'
 import { SpacesPage } from '@/features/workspaces/SpacesPage'
 import { ForbiddenScreen, NotFoundScreen, SessionExpiredScreen } from './ErrorScreens'
 import {
@@ -62,7 +63,8 @@ export function AppRoutes() {
               `n <Route path="projetos/:id" element={<ProjectDetailPage />} />
               `n <Route path="projetos/:id/editar" element={<ProjectDetailPage mode="edit" />} />
               <Route path="relatorios" element={<ReportsPage />} />
-              <Route path="equipe" element={<PagePlaceholder title="Equipe" />} />
+              <Route path="equipe" element={<TeamPage />} />
+              `n <Route path="equipe/adicionar" element={<TeamPage mode="add" />} />
               <Route
                 path="configuracoes/:aba"
                 element={<PagePlaceholder title="Configurações" />}
