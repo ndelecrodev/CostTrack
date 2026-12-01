@@ -136,7 +136,8 @@ A chave `service_role` nunca entra neste projeto.
 | `npm run typecheck` | Verificação de tipos |
 | `npm run lint` | ESLint |
 | `npm test` | Testes unitários e de componentes |
-| `npm run test:e2e` | Testes de fluxo com Playwright |
+| `npm run test:e2e` | Fluxos, acessibilidade, teclado e CSP com Playwright (backend simulado) |
+| `npm run test:lighthouse` | Lighthouse (precisa do app em `npm run preview`) |
 
 ## Estrutura do projeto
 
@@ -156,13 +157,21 @@ Cada feature tem `api.ts` (chamadas ao Supabase), `hooks.ts` (React Query) e seu
 
 ## Testes
 
-Funções puras (`money`, `dates`, `csv`) têm testes unitários. Os fluxos principais (login, criar espaço, trocar de espaço, criar lançamento, aprovar, exportar e trocar de tema) rodam no Playwright em 390 px e 1440 px, com verificação de acessibilidade.
+Funções puras (`money`, `dates`, `csv`) têm testes unitários. Os fluxos principais rodam no Playwright em 390 px e 1440 px contra um backend simulado (`e2e/support/mock-api.ts`), com axe (WCAG 2.2 AA, claro e escuro), teclado, movimento reduzido e verificação de que a CSP não é violada em nenhuma tela.
 
 <p align="right"><a href="#top">voltar ao topo</a></p>
 
 ## Deploy
 
-O site é publicado no GitHub Pages por um workflow que faz build, auditoria de dependências, testes e gera o `404.html`. Configure as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no repositório e defina Settings > Pages > Source como GitHub Actions. Cadastre a URL do site em Authentication > URL Configuration no Supabase.
+O site é publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml`, a cada push na `main`: tipos, lint, testes, `npm audit`, build com `VITE_BASE_PATH=/CostTrack/` e cópia do `index.html` para `404.html` (o Pages não reescreve rotas; o app usa `HashRouter`).
+
+Configuração única, no GitHub e no Supabase:
+
+1. **Settings › Pages › Source:** GitHub Actions.
+2. **Settings › Secrets and variables › Actions › Variables:** `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. A chave anônima é pública por natureza; a proteção real é o RLS. A `service_role` nunca entra aqui.
+3. **Supabase › Authentication › URL Configuration:** *Site URL* e *Redirect URLs* com `https://ndelecrodev.github.io/CostTrack/` (e a mesma URL com `#/nova-senha`, usada na recuperação de senha).
+
+O GitHub Pages não envia cabeçalhos HTTP, então a política de segurança de conteúdo (CSP) vai numa tag `<meta>` gerada no build, limitando conexões e imagens à URL do seu projeto Supabase. Limites conhecidos do Pages: sem `frame-ancestors` (proteção contra clickjacking) e sem cabeçalhos próprios; para uso interno o risco é baixo.
 
 <p align="right"><a href="#top">voltar ao topo</a></p>
 
@@ -179,12 +188,12 @@ O site é publicado no GitHub Pages por um workflow que faz build, auditoria de 
 ## Roadmap
 
 - [x] Base do repositório, licença e regras de contribuição
-- [ ] Base de interface, tema e navegação
-- [ ] Autenticação e espaços
-- [ ] Lançamentos e aprovações
-- [ ] Projetos, Visão geral e Portfólio
-- [ ] Relatórios e exportação
-- [ ] Administração
+- [x] Base de interface, tema e navegação
+- [x] Autenticação e espaços
+- [x] Lançamentos e aprovações
+- [x] Projetos, Visão geral e Portfólio
+- [x] Relatórios e exportação
+- [x] Administração
 - [ ] Qualidade, acessibilidade e deploy
 - [ ] Revisão de segurança
 
