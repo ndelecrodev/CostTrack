@@ -15,6 +15,8 @@ const rowSchema = z.object({
 export type ActivityRow = z.infer<typeof rowSchema>
 
 export interface ActivityFilter {
+  /** Person (user id) who made the change. Empty = everyone. */
+  actor: string
   /** Exact action text ("Criou", "Aprovou"...). Empty = all. */
   action: string
   /** Table the change happened on ("expenses", "projects"...). Empty = all. */
@@ -29,6 +31,7 @@ export interface ActivityFilter {
 }
 
 export const EMPTY_FILTER: ActivityFilter = {
+  actor: '',
   action: '',
   entity: '',
   q: '',
@@ -54,6 +57,7 @@ export async function fetchActivity(
     .from('audit_log')
     .select('id,at,actor_id,actor_name,action,entity,entity_id,summary,details', { count: 'exact' })
     .eq('workspace_id', ws)
+  if (f.actor) q = q.eq('actor_id', f.actor)
   if (f.action) q = q.eq('action', f.action)
   if (f.entity) q = q.eq('entity', f.entity)
   if (f.from) q = q.gte('at', `${f.from}T00:00:00`)
@@ -67,4 +71,23 @@ export async function fetchActivity(
     .range(start, start + f.size - 1)
   if (error) throw error
   return { rows: z.array(rowSchema).parse(data), total: count ?? 0 }
+}
+
+export const EXPORT_LIMIT = 5000
+const CHUNK = 1000
+
+/** Every row that matches the filter (newest first), up to EXPORT_LIMIT. */
+export async function fetchActivityForExport(
+  ws: string,
+  f: ActivityFilter,
+): Promise<{ rows: ActivityRow[]; truncated: boolean }> {
+  const rows: ActivityRow[] = []
+  let total = 0
+  for (let page = 1; rows.length < EXPORT_LIMIT; page++) {
+    const res = await fetchActivity(ws, { ...f, page, size: CHUNK })
+    total = res.total
+    rows.push(...res.rows)
+    if (res.rows.length < CHUNK) break
+  }
+  return { rows: rows.slice(0, EXPORT_LIMIT), truncated: total > EXPORT_LIMIT }
 }

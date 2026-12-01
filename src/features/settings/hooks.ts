@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { fetchActivity, type ActivityFilter } from '@/features/activity/api'
+import { EMPTY_FILTER, fetchActivity, type ActivityFilter } from '@/features/activity/api'
 import {
   fetchCategories,
   fetchSettings,
@@ -33,15 +33,7 @@ export function usePrefs(ws: string) {
 
 /** Last few activity entries for the side panel. */
 export function useRecentActivity(ws: string) {
-  const filter: ActivityFilter = {
-    action: '',
-    entity: '',
-    q: '',
-    from: '',
-    to: '',
-    page: 1,
-    size: 5,
-  }
+  const filter: ActivityFilter = { ...EMPTY_FILTER, size: 5 }
   return useQuery({
     queryKey: ['activity', ws, 'recent'],
     queryFn: () => fetchActivity(ws, filter),
