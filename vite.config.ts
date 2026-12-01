@@ -1,10 +1,17 @@
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
+import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { cspPlugin } from './csp'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: process.env.VITE_BASE_PATH ?? '/',
-  plugins: [react()],
+  plugins: [
+    react(),
+    cspPlugin(
+      process.env.VITE_SUPABASE_URL ?? loadEnv(mode, process.cwd(), 'VITE_').VITE_SUPABASE_URL,
+    ),
+  ],
   build: {
     rolldownOptions: {
       output: {
@@ -38,4 +45,4 @@ export default defineConfig({
     testTimeout: 20_000,
     exclude: ['e2e/**', 'node_modules/**'],
   },
-})
+}))
