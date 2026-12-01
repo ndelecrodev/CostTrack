@@ -34,7 +34,7 @@ function Sidebar() {
   const items = sidebarItems(current.role, current.id, current.name)
   return (
     <nav className={s.sidebar} aria-label="Principal">
-      <Link to="/portfolio" className={s.brand} aria-label={`${PRODUCT_NAME}, ir para o portfólio`}>
+      <Link to="/portfolio" className={s.brand}>
         <span className={s.brandMark}>
           <BrandMark />
         </span>
@@ -84,11 +84,7 @@ function Sidebar() {
           ))}
         </div>
         <div className={s.userRow}>
-          <Link
-            to="/perfil"
-            className={s.userLink}
-            aria-label={`Meu perfil: ${user.name}, ${ROLE_LABEL[current.role]}`}
-          >
+          <Link to="/perfil" className={s.userLink}>
             <span className={s.userAvatar} aria-hidden="true">
               {user.initials}
             </span>
@@ -144,7 +140,8 @@ function MobileChrome() {
         >
           <Icon path={THEME_META[theme].icon} />
         </button>
-        <Link to="/perfil" className={s.iconLink} aria-label="Meu perfil">
+        <Link to="/perfil" className={s.iconLink}>
+          <span className="sr-only">Meu perfil</span>
           <span
             className={s.userAvatar}
             style={{ width: 34, height: 34, flexBasis: 34, fontSize: 12 }}

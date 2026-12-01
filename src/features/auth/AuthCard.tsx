@@ -6,7 +6,7 @@ import s from './auth.module.css'
 /** Centered card used by recovery and password screens. */
 export function AuthCard({ children }: { children: ReactNode }) {
   return (
-    <div className={s.center}>
+    <main className={s.center}>
       <div className={s.card}>
         <div className={s.cardBrand}>
           <span className={s.cardBrandMark} aria-hidden="true">
@@ -16,6 +16,6 @@ export function AuthCard({ children }: { children: ReactNode }) {
         </div>
         {children}
       </div>
-    </div>
+    </main>
   )
 }

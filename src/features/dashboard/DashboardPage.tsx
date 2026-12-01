@@ -262,7 +262,7 @@ export function DashboardPage() {
             </h2>
           </div>
           {byMonth.isPending ? (
-            <Skeleton height={240} />
+            <Skeleton ratio="2 / 1" />
           ) : byMonth.isError ? (
             <ErrorBox error={byMonth.error} onRetry={() => void byMonth.refetch()} />
           ) : (
@@ -371,7 +371,12 @@ export function DashboardPage() {
           ) : projectRows.length === 0 ? (
             <p className={s.muted}>Nenhum projeto ativo ainda.</p>
           ) : (
-            <div className={s.tableWrap}>
+            <div
+              className={s.tableWrap}
+              tabIndex={0}
+              role="region"
+              aria-label="Tabela com rolagem horizontal"
+            >
               <table className={s.table}>
                 <caption className="sr-only">Orçamento e realizado por projeto</caption>
                 <thead>

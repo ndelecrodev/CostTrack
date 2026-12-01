@@ -95,8 +95,6 @@ export function WorkspaceSwitcherDesktop() {
   const { current } = useWorkspace()
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
-  const labelId = useId()
-  const curId = useId()
   const popId = useId()
 
   useEffect(() => {
@@ -115,19 +113,16 @@ export function WorkspaceSwitcherDesktop() {
 
   return (
     <div className={s.switchWrap} ref={wrapRef}>
-      <span id={labelId} className={s.eyebrowLabel}>
-        Espaço de trabalho
-      </span>
+      <span className={s.eyebrowLabel}>Espaço de trabalho</span>
       <button
         type="button"
         className={s.switchBtn}
         aria-expanded={open}
         aria-controls={popId}
-        aria-labelledby={`${labelId} ${curId}`}
         onClick={() => setOpen((v) => !v)}
       >
         <Avatar ws={current} />
-        <span id={curId} className={s.wsText}>
+        <span className={s.wsText}>
           <span className={s.wsName}>{current.name}</span>
           <span className={s.wsRole}>{ROLE_LABEL[current.role]}</span>
         </span>
@@ -156,11 +151,11 @@ export function WorkspaceSwitcherMobile() {
         className={s.pill}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`Espaço de trabalho: ${current.name}. Trocar`}
         onClick={() => setOpen(true)}
       >
         <Avatar ws={current} size="sm" />
         <span className={s.wsName} style={{ flex: 1 }}>
+          <span className="sr-only">Espaço de trabalho: </span>
           {current.name}
         </span>
         <Icon path={SWAP_ICON} size={16} />

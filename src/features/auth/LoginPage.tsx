@@ -79,7 +79,7 @@ export function LoginPage() {
         </p>
       </section>
 
-      <section className={s.formPane}>
+      <main className={s.formPane}>
         <div className={s.formBox}>
           <div>
             <h1 className={s.title}>Entrar</h1>
@@ -137,7 +137,7 @@ export function LoginPage() {
             Ainda não tem acesso? Peça ao administrador para criar o seu usuário.
           </p>
         </div>
-      </section>
+      </main>
     </div>
   )
 }

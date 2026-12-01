@@ -83,7 +83,12 @@ export function CategoriesTab({ ws }: { ws: string }) {
           </Button>
         </div>
       ) : (
-        <div className={s.tableWrap}>
+        <div
+          className={s.tableWrap}
+          tabIndex={0}
+          role="region"
+          aria-label="Tabela com rolagem horizontal"
+        >
           <table className={s.table}>
             <caption className="sr-only">Categorias</caption>
             <thead>

@@ -9,3 +9,7 @@ dist/
 supabase/
 .githooks/
 CLAUDE.md
+
+# playwright
+test-results/
+playwright-report/

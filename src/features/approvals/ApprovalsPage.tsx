@@ -375,7 +375,12 @@ export function ApprovalsPage() {
 
 function DecisionsTable({ items }: { items: Decision[] }) {
   return (
-    <div className={s.tableWrap}>
+    <div
+      className={s.tableWrap}
+      tabIndex={0}
+      role="region"
+      aria-label="Tabela com rolagem horizontal"
+    >
       <table className={s.table}>
         <caption className="sr-only">Decisões de aprovação recentes</caption>
         <thead>

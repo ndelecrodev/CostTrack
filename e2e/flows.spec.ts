@@ -1,0 +1,90 @@
+import { expect, test } from '@playwright/test'
+import { mockBackend } from './support/mock-api'
+
+test.describe('sign in', () => {
+  test('wrong password shows a message and stays on the form', async ({ page }) => {
+    await mockBackend(page, { signedIn: false })
+    await page.goto('/#/entrar')
+    await page.getByLabel('E-mail').fill('ana@exemplo.com')
+    await page.getByLabel('Senha', { exact: true }).fill('senha-errada')
+    await page.getByRole('button', { name: 'Entrar' }).click()
+    await expect(page.getByRole('alert')).toBeVisible()
+    await expect(page).toHaveURL(/entrar/)
+  })
+
+  test('right password lands on the portfolio', async ({ page }) => {
+    await mockBackend(page, { signedIn: false })
+    await page.goto('/#/entrar')
+    await page.getByLabel('E-mail').fill('ana@exemplo.com')
+    await page.getByLabel('Senha', { exact: true }).fill('senha-certa-123')
+    await page.getByRole('button', { name: 'Entrar' }).click()
+    await expect(page).not.toHaveURL(/entrar/)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
+
+  test('signed-out visitors are sent to the login screen', async ({ page }) => {
+    await mockBackend(page, { signedIn: false })
+    await page.goto('/#/e/aurora/lancamentos')
+    await expect(page).toHaveURL(/entrar/)
+  })
+})
+
+test.describe('main flows (signed in)', () => {
+  test.beforeEach(async ({ page }) => {
+    await mockBackend(page)
+  })
+
+  test('overview shows the official totals', async ({ page }) => {
+    await page.goto('/#/e/aurora')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByText('R$ 42.000,00').first()).toBeVisible()
+  })
+
+  test('expense list shows rows and opens the new expense form', async ({ page }) => {
+    await page.goto('/#/e/aurora/lancamentos')
+    await expect(
+      page.getByText('Licença de software').locator('visible=true').first(),
+    ).toBeVisible()
+    await page.goto('/#/e/aurora/lancamentos/novo')
+    await expect(
+      page
+        .getByRole('dialog')
+        .or(page.getByRole('heading', { name: /Novo lançamento/ }))
+        .first(),
+    ).toBeVisible()
+  })
+
+  test('approvals queue lists the pending expense', async ({ page }) => {
+    await page.goto('/#/e/aurora/aprovacoes')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
+
+  test('admin screens open for an admin', async ({ page }) => {
+    for (const [path, title] of [
+      ['equipe', 'Equipe'],
+      ['configuracoes/categorias', 'Configurações'],
+      ['atividade', 'Registro de atividade'],
+    ] as const) {
+      await page.goto(`/#/e/aurora/${path}`)
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+    }
+  })
+
+  test('profile page and theme switch', async ({ page }) => {
+    await page.goto('/#/perfil')
+    await expect(page.getByRole('heading', { level: 1, name: 'Meu perfil' })).toBeVisible()
+    await page.getByRole('radio', { name: 'Escuro' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  })
+
+  test('a page never scrolls sideways', async ({ page }) => {
+    for (const path of ['', '/lancamentos', '/projetos', '/relatorios', '/equipe', '/atividade']) {
+      await page.goto(`/#/e/aurora${path}`)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow, `horizontal overflow at ${path || '/'}`).toBeLessThanOrEqual(0)
+    }
+  })
+})

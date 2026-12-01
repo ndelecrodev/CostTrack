@@ -144,15 +144,18 @@ describe('access', () => {
 })
 
 describe('workspace shell', () => {
-  it('shows the workspace eyebrow and the admin menu', () => {
+  it('shows the workspace eyebrow and the admin menu', async () => {
     renderAt('/e/aurora')
-    expect(screen.getByRole('heading', { level: 1, name: 'Visão geral' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Visão geral' }),
+    ).toBeInTheDocument()
     expect(screen.getAllByText('Clínica Aurora').length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: /Equipe/ }).length).toBeGreaterThan(0)
   })
 
-  it('hides restricted items for a leitor', () => {
+  it('hides restricted items for a leitor', async () => {
     renderAt('/e/norte')
+    await screen.findByRole('heading', { level: 1 })
     expect(screen.queryByRole('link', { name: /Equipe/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Configurações/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Aprovações/ })).not.toBeInTheDocument()
@@ -160,7 +163,7 @@ describe('workspace shell', () => {
 
   it('switches theme and persists it', async () => {
     renderAt('/e/aurora')
-    await userEvent.click(screen.getByRole('button', { name: 'Tema Escuro' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Tema Escuro' }))
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
     expect(localStorage.getItem('costtrack-theme')).toBe('dark')
   })
@@ -168,7 +171,7 @@ describe('workspace shell', () => {
   it('signs out from the sidebar', async () => {
     renderAt('/e/aurora')
     await userEvent.click(
-      screen.getAllByRole('button', { name: 'Sair da conta' })[0] as HTMLElement,
+      (await screen.findAllByRole('button', { name: 'Sair da conta' }))[0] as HTMLElement,
     )
     expect(state.signOut).toHaveBeenCalled()
   })
@@ -184,28 +187,28 @@ describe('workspace shell', () => {
 })
 
 describe('spaces screen', () => {
-  it('lets only the owner create spaces', () => {
+  it('lets only the owner create spaces', async () => {
     setAccount({
       profile: profile({ is_owner: true }),
       spaces: [space('aurora', 'Clínica Aurora', 'admin')],
     })
     renderAt('/espacos')
-    expect(screen.getByRole('link', { name: /Novo espaço/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Novo espaço/ })).toBeInTheDocument()
   })
 
-  it('hides "Novo espaço" for regular accounts', () => {
+  it('hides "Novo espaço" for regular accounts', async () => {
     renderAt('/espacos')
+    expect(await screen.findByRole('heading', { name: 'Espaços de trabalho' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Novo espaço/ })).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Espaços de trabalho' })).toBeInTheDocument()
   })
 
-  it('lists archived spaces separately', () => {
+  it('lists archived spaces separately', async () => {
     setAccount({
       profile: profile(),
       spaces: [space('a', 'Ativo', 'admin'), space('x', 'Casa 2025', 'admin', true)],
     })
     renderAt('/espacos')
-    expect(screen.getByRole('heading', { name: 'Arquivados' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Arquivados' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reativar' })).toBeInTheDocument()
   })
 })
