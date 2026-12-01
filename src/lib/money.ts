@@ -21,6 +21,28 @@ export function formatBRL(value: MoneyInput): string {
   return brl.format(cents.toNumber()).replace(/\u00a0/g, ' ')
 }
 
+/** Parses an exchange rate such as "5,54" or "5.5412" (up to 4 decimals). Returns null when invalid. */
+export function parseRate(input: string): Decimal | null {
+  const cleaned = input.trim()
+  if (!/^\d+([,.]\d{1,4})?$/.test(cleaned)) return null
+  const rate = new Decimal(cleaned.replace(',', '.'))
+  return rate.gt(0) ? rate : null
+}
+
+/** Amount in reais for display: USD is amount x rate rounded half up to cents (same as the database). */
+export function toBRL(amount: Decimal, currency: 'BRL' | 'USD', rate: Decimal | null): Decimal {
+  if (currency === 'BRL') return amount
+  return amount.times(rate ?? 0).toDecimalPlaces(2, Decimal.ROUND_HALF_UP)
+}
+
+/** Formats a number for an input field in pt-BR without the currency symbol: "1.234,56". */
+export function formatInputMoney(value: MoneyInput): string {
+  const cents = toDecimal(value).toDecimalPlaces(2, Decimal.ROUND_HALF_UP)
+  return cents
+    .toNumber()
+    .toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+}
+
 /** Parses user input such as "1.234,56", "1234,5" or "R$ 10". Returns null when invalid. */
 export function parseBRL(input: string): Decimal | null {
   const cleaned = input.replace(/R\$|\s/g, '')
