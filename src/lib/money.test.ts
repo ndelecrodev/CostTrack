@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import Decimal from 'decimal.js'
-import { formatBRL, formatInputMoney, parseBRL, parseRate, sumMoney, toBRL } from './money'
+import {
+  formatBRL,
+  formatInputMoney,
+  formatPct,
+  parseBRL,
+  parseRate,
+  percentOf,
+  sumMoney,
+  toBRL,
+} from './money'
 
 describe('money', () => {
   it('sums without float error', () => {
@@ -34,6 +43,14 @@ describe('money', () => {
     expect(toBRL(new Decimal('25'), 'USD', new Decimal('5.54')).toString()).toBe('138.5')
     expect(toBRL(new Decimal('0.01'), 'USD', new Decimal('5.5'))).toEqual(new Decimal('0.06'))
     expect(toBRL(new Decimal('10'), 'BRL', null).toString()).toBe('10')
+  })
+
+  it('computes percentages exactly', () => {
+    expect(percentOf('158400', '220000').toString()).toBe('72')
+    expect(percentOf('1', '3').toString()).toBe('33.3')
+    expect(percentOf('10', '0').toString()).toBe('0')
+    expect(formatPct(percentOf('158400', '220000'))).toBe('72,0%')
+    expect(formatPct('6.7')).toBe('6,7%')
   })
 
   it('formats values for inputs', () => {

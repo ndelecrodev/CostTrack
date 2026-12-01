@@ -33,7 +33,12 @@ vi.mock('@/features/expenses/api', async (orig) => {
       projects: [],
       categories: [],
       vendors: [],
-      settings: { approval_required: true, approval_limit: '5000.00', default_usd_rate: '5.54' },
+      settings: {
+        approval_required: true,
+        approval_limit: '5000.00',
+        default_usd_rate: '5.54',
+        alert_pct: 70,
+      },
     }),
   }
 })
