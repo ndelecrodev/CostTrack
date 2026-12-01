@@ -11,6 +11,7 @@ export interface WorkspaceSummary {
 }
 
 export interface CurrentUser {
+  id: string
   name: string
   initials: string
   isOwner: boolean

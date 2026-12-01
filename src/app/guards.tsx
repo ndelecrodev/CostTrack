@@ -82,6 +82,7 @@ function buildValue(account: Account, currentId: string): WorkspaceContextValue 
   })
   return {
     user: {
+      id: account.profile.id,
       name: account.profile.full_name || account.profile.email,
       initials: workspaceInitials(account.profile.full_name || account.profile.email),
       isOwner: account.profile.is_owner,
