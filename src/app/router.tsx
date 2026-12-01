@@ -20,6 +20,7 @@ import {
   RequireAuth,
   WorkspaceRoute,
 } from './guards'
+import { SettingsPage } from '@/features/settings/SettingsPage'
 import { PagePlaceholder } from './PagePlaceholder'
 import { Shell } from './Shell'
 
@@ -59,16 +60,13 @@ export function AppRoutes() {
               <Route path="lancamentos/:id/comprovante" element={<ExpensesPage mode="receipt" />} />
               <Route path="aprovacoes" element={<ApprovalsPage />} />
               <Route path="projetos" element={<ProjectsPage />} />
-              `n <Route path="projetos/novo" element={<ProjectsPage mode="new" />} />
-              `n <Route path="projetos/:id" element={<ProjectDetailPage />} />
-              `n <Route path="projetos/:id/editar" element={<ProjectDetailPage mode="edit" />} />
+              <Route path="projetos/novo" element={<ProjectsPage mode="new" />} />
+              <Route path="projetos/:id" element={<ProjectDetailPage />} />
+              <Route path="projetos/:id/editar" element={<ProjectDetailPage mode="edit" />} />
               <Route path="relatorios" element={<ReportsPage />} />
               <Route path="equipe" element={<TeamPage />} />
-              `n <Route path="equipe/adicionar" element={<TeamPage mode="add" />} />
-              <Route
-                path="configuracoes/:aba"
-                element={<PagePlaceholder title="Configurações" />}
-              />
+              <Route path="equipe/adicionar" element={<TeamPage mode="add" />} />
+              <Route path="configuracoes/:aba" element={<SettingsPage />} />
               <Route path="atividade" element={<PagePlaceholder title="Registro de atividade" />} />
               <Route path="*" element={<NotFoundScreen />} />
             </Route>
