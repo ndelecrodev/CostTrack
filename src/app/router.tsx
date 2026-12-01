@@ -7,6 +7,7 @@ import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { ExpensesPage } from '@/features/expenses/ExpensesPage'
 import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage'
 import { ProjectsPage } from '@/features/projects/ProjectsPage'
+import { PortfolioPage } from '@/features/portfolio/PortfolioPage'
 import { SpacesPage } from '@/features/workspaces/SpacesPage'
 import { ForbiddenScreen, NotFoundScreen, SessionExpiredScreen } from './ErrorScreens'
 import {
@@ -39,10 +40,7 @@ export function AppRoutes() {
           {/* Platform screens (outside any workspace) */}
           <Route element={<PlatformRoute />}>
             <Route element={<Shell />}>
-              <Route
-                path="/portfolio"
-                element={<PagePlaceholder title="Portfólio" eyebrow="Plataforma" />}
-              />
+              <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/espacos" element={<SpacesPage />} />
               <Route path="/espacos/novo" element={<SpacesPage newOpen />} />
               <Route path="/perfil" element={<PagePlaceholder title="Perfil" eyebrow="Conta" />} />
