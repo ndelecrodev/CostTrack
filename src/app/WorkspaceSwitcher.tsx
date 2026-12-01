@@ -46,33 +46,37 @@ function WorkspaceList({ onDone, mobile }: ListProps) {
   const linkCls = mobile ? s.sheetItem : s.popLink
   return (
     <>
-      {workspaces.map((w) => {
-        const isCurrent = w.id === current.id
-        return (
-          <Link
-            key={w.id}
-            to={`/e/${w.id}`}
-            aria-current={isCurrent ? 'true' : undefined}
-            className={`${s.wsOption} ${isCurrent ? s.wsOptionCurrent : ''}`}
-            onClick={() => {
-              select(w.id)
-              onDone()
-            }}
-          >
-            <Avatar ws={w} size={mobile ? 'lg' : undefined} />
-            <span className={s.wsText}>
-              <span className={s.wsName}>{w.name}</span>
-              <span className={s.wsRole}>{ROLE_LABEL[w.role]}</span>
-            </span>
-            {w.pending > 0 && (
-              <span className={s.badge} aria-label={`${w.pending} aprovações pendentes`}>
-                {w.pending}
+      {workspaces
+        .filter((w) => !w.archived || w.id === current.id)
+        .map((w) => {
+          const isCurrent = w.id === current.id
+          return (
+            <Link
+              key={w.id}
+              to={`/e/${w.id}`}
+              aria-current={isCurrent ? 'true' : undefined}
+              className={`${s.wsOption} ${isCurrent ? s.wsOptionCurrent : ''}`}
+              onClick={() => {
+                select(w.id)
+                onDone()
+              }}
+            >
+              <Avatar ws={w} size={mobile ? 'lg' : undefined} />
+              <span className={s.wsText}>
+                <span className={s.wsName}>{w.name}</span>
+                <span className={s.wsRole}>{ROLE_LABEL[w.role]}</span>
               </span>
-            )}
-            {isCurrent && <Check size={18} aria-label="Espaço atual" color="var(--primary-text)" />}
-          </Link>
-        )
-      })}
+              {w.pending > 0 && (
+                <span className={s.badge} aria-label={`${w.pending} aprovações pendentes`}>
+                  {w.pending}
+                </span>
+              )}
+              {isCurrent && (
+                <Check size={18} aria-label="Espaço atual" color="var(--primary-text)" />
+              )}
+            </Link>
+          )
+        })}
       <div className={s.sep} />
       <Link to="/portfolio" className={linkCls} onClick={onDone}>
         <Icon path={ICON_PATHS.portfolio} size={mobile ? 22 : 20} />

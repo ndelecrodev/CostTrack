@@ -5,6 +5,7 @@ export interface WorkspaceSummary {
   id: string
   name: string
   role: Role
+  archived: boolean
   /** Pending approvals visible to this person in the workspace. */
   pending: number
 }

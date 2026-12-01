@@ -96,6 +96,31 @@
   background: var(--surface);
   color: var(--text);
 }
+.controlLg {
+  min-height: 48px;
+  font-size: 16px;
+}
+.pwWrap {
+  position: relative;
+}
+.pwInput {
+  padding-right: 52px;
+}
+.pwToggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
 .control::placeholder {
   color: var(--text-4);
 }
