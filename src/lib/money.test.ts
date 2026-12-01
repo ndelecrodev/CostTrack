@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { formatBRL, parseBRL, sumMoney } from './money'
+import Decimal from 'decimal.js'
+import { formatBRL, formatInputMoney, parseBRL, parseRate, sumMoney, toBRL } from './money'
 
 describe('money', () => {
   it('sums without float error', () => {
@@ -18,6 +19,25 @@ describe('money', () => {
     expect(parseBRL('1.234,56')?.toString()).toBe('1234.56')
     expect(parseBRL('R$ 10')?.toString()).toBe('10')
     expect(parseBRL('1234,5')?.toString()).toBe('1234.5')
+  })
+
+  it('parses exchange rates', () => {
+    expect(parseRate('5,54')?.toString()).toBe('5.54')
+    expect(parseRate('5.5412')?.toString()).toBe('5.5412')
+    expect(parseRate('0')).toBeNull()
+    expect(parseRate('5,54321')).toBeNull()
+    expect(parseRate('abc')).toBeNull()
+  })
+
+  it('converts USD to BRL like the database (round half up to cents)', () => {
+    expect(toBRL(new Decimal('100'), 'USD', new Decimal('5.54')).toString()).toBe('554')
+    expect(toBRL(new Decimal('25'), 'USD', new Decimal('5.54')).toString()).toBe('138.5')
+    expect(toBRL(new Decimal('0.01'), 'USD', new Decimal('5.5'))).toEqual(new Decimal('0.06'))
+    expect(toBRL(new Decimal('10'), 'BRL', null).toString()).toBe('10')
+  })
+
+  it('formats values for inputs', () => {
+    expect(formatInputMoney('1234.5')).toBe('1.234,50')
   })
 
   it('rejects invalid input', () => {
