@@ -1,6 +1,24 @@
 .root {
   min-height: 100vh;
 }
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+.main:focus {
+  outline: none;
+}
 
 /* ---------- Desktop sidebar ---------- */
 .sidebar {
@@ -13,6 +31,11 @@
   gap: 20px;
   background: var(--surface);
   border-right: 1px solid var(--line);
+}
+/* Only the menu scrolls, so the workspace popover can extend past the sidebar edge. */
+.navScroll {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
 }
 .brand {

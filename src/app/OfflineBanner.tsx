@@ -40,8 +40,8 @@ export function OfflineBanner() {
     >
       <WifiOff size={20} aria-hidden="true" />
       <span style={{ flex: '1 1 280px' }}>
-        <strong>Sem conexão.</strong> Suas alterações não foram salvas. Vamos tentar de novo quando a
-        internet voltar.
+        <strong>Sem conexão.</strong> Suas alterações não foram salvas. Vamos tentar de novo quando
+        a internet voltar.
       </span>
       <Button variant="secondary" onClick={() => window.location.reload()}>
         Tentar agora
