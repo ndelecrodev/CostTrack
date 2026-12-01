@@ -1,0 +1,208 @@
+<a id="top"></a>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/costtrack-logo-white.svg">
+  <img src="public/costtrack-logo.svg" alt="Logo do CostTrack" width="320">
+</picture>
+
+**Plataforma interna de administração de recursos financeiros: orçamento × realizado por projeto, espaços de trabalho isolados, aprovações, relatórios e exportação para Excel e CSV.**
+
+[![Status](https://img.shields.io/badge/status-em_desenvolvimento-F59E0B?style=for-the-badge&labelColor=16296B)](#roadmap)
+
+[Sobre](#sobre) ·
+[Funcionalidades](#funcionalidades) ·
+[Como rodar](#como-rodar) ·
+[Estrutura](#estrutura-do-projeto) ·
+[Segurança](#segurança) ·
+[Contribuindo](#contribuindo) ·
+[Licença e uso](#licença-e-uso)
+
+</div>
+
+---
+
+## Sumário
+
+- [Licença e uso](#licença-e-uso)
+- [Sobre](#sobre)
+- [Funcionalidades](#funcionalidades)
+- [Espaços de trabalho e perfis](#espaços-de-trabalho-e-perfis)
+- [Tecnologias](#tecnologias)
+- [Como rodar](#como-rodar)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Scripts](#scripts)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Testes](#testes)
+- [Deploy](#deploy)
+- [Segurança](#segurança)
+- [Roadmap](#roadmap)
+- [Contribuindo](#contribuindo)
+
+## Licença e uso
+
+> [!IMPORTANT]
+> **Este código é proprietário e de uso interno. Todos os direitos reservados.** É proibido copiar, reutilizar, redistribuir, modificar ou hospedar este código, no todo ou em parte, sem autorização prévia e por escrito do titular. Nenhuma licença é concedida. Veja o arquivo [`LICENSE`](LICENSE).
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Sobre
+
+O **CostTrack** reúne, em um só lugar confiável, o controle de custos de cada empresa ou negócio: quanto foi orçado, quanto foi pago, quanto ainda vai ser pago e quanto sobra. O primeiro módulo é **Custos**. A base (espaços, perfis e Portfólio) já comporta novos módulos, como receitas, contas e caixa, sem refazer a estrutura.
+
+Cada empresa é um **espaço de trabalho** com equipe, projetos, lançamentos e regras de aprovação próprios. Os dados de um espaço nunca aparecem em outro, e o isolamento é garantido pelo banco de dados, não só pela interface.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Funcionalidades
+
+| Área | O que entrega |
+|---|---|
+| **Acesso** | Login, recuperação de senha, sessão com expiração por inatividade e contas criadas apenas pelo proprietário |
+| **Espaços** | Vários espaços isolados, seletor de espaço, arquivamento e reativação |
+| **Portfólio** | Visão consolidada dos espaços de que a pessoa participa, com alertas e gráfico por espaço |
+| **Visão geral** | Indicadores (orçamento, realizado, a pagar, saldo), gráfico mês a mês e lista "Precisa de atenção", com a definição de cada número |
+| **Lançamentos** | Filtros, busca, ordenação, seleção em lote, moeda BRL/USD, repetição, comprovante, exclusão com "Desfazer" e atalhos de teclado |
+| **Aprovações** | Fila para pedidos acima do limite, aprovação, recusa com motivo, reenvio e histórico |
+| **Projetos** | Orçamento por categoria, barra de uso com alerta e detalhe orçado × realizado |
+| **Relatórios** | Modelos com filtros e exportação em Excel (5 abas, fórmulas e impressão A4) e CSV |
+| **Administração** | Equipe, categorias, fornecedores, preferências, registro de atividade e perfil |
+| **Aparência** | Tema claro, escuro ou do sistema, layout responsivo para desktop e celular |
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Espaços de trabalho e perfis
+
+O perfil vale **dentro de cada espaço**: a mesma pessoa pode ser administradora num espaço, gestora noutro e leitora num terceiro.
+
+| Ação | Administrador | Gestor | Leitor |
+|---|:-:|:-:|:-:|
+| Ver painel, lançamentos, projetos e relatórios | sim | sim | sim |
+| Criar lançamento | sim | sim | não |
+| Aprovar ou recusar pedido | sim | não | não |
+| Criar e editar projeto | sim | sim | não |
+| Equipe, configurações e atividade | sim | não | não |
+
+As regras completas ficam no banco (RLS e funções). A interface apenas esconde o que a pessoa não pode usar.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Tecnologias
+
+| Camada | Tecnologias |
+|---|---|
+| **Front-end** | Vite, React 18, TypeScript estrito, react-router (HashRouter), TanStack Query, zod |
+| **Estilo** | CSS Modules com variáveis (tokens claro e escuro), Inter auto-hospedada, lucide-react |
+| **Back-end** | Supabase (PostgreSQL com RLS, funções RPC, Auth e Storage) |
+| **Exportação** | exceljs (carregado sob demanda) e CSV próprio |
+| **Testes** | Vitest, Testing Library, Playwright e axe-core |
+| **Ferramentas** | ESLint, Prettier, GitHub Actions e GitHub Pages |
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Como rodar
+
+Pré-requisitos: Node.js LTS e um projeto Supabase com os scripts SQL de `supabase/` já aplicados.
+
+```powershell
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+Preencha o `.env` com a URL e a chave anônima do seu projeto (veja abaixo). O app abre em `http://localhost:5173`.
+
+## Variáveis de ambiente
+
+Copie `.env.example` para `.env`. O arquivo `.env` nunca é versionado.
+
+| Variável | Descrição |
+|---|---|
+| `VITE_SUPABASE_URL` | URL do projeto Supabase |
+| `VITE_SUPABASE_ANON_KEY` | Chave anônima (pública) do projeto |
+| `VITE_BASE_PATH` | Caminho base do site, por exemplo `/CostTrack/` no GitHub Pages |
+
+A chave `service_role` nunca entra neste projeto.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Scripts
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run typecheck` | Verificação de tipos |
+| `npm run lint` | ESLint |
+| `npm test` | Testes unitários e de componentes |
+| `npm run test:e2e` | Testes de fluxo com Playwright |
+
+## Estrutura do projeto
+
+```
+CostTrack/
+├── src/
+│   ├── app/          Roteamento, layout, providers e ErrorBoundary
+│   ├── features/     auth, workspaces, dashboard, expenses, projects, reports, team, settings, profile
+│   ├── lib/          Cliente Supabase, dinheiro, datas, tema e exportação
+│   ├── components/   Componentes de interface
+│   └── styles/       Tokens e estilos base
+├── supabase/         Esquema, funções, políticas e armazenamento (SQL)
+├── public/           Marca, favicons e ícones
+└── .github/          Workflow de deploy
+```
+
+Cada feature tem `api.ts` (chamadas ao Supabase), `hooks.ts` (React Query) e seus componentes. Nenhum componente fala direto com o Supabase.
+
+## Testes
+
+Funções puras (`money`, `dates`, `csv`) têm testes unitários. Os fluxos principais (login, criar espaço, trocar de espaço, criar lançamento, aprovar, exportar e trocar de tema) rodam no Playwright em 390 px e 1440 px, com verificação de acessibilidade.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Deploy
+
+O site é publicado no GitHub Pages por um workflow que faz build, auditoria de dependências, testes e gera o `404.html`. Configure as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no repositório e defina Settings > Pages > Source como GitHub Actions. Cadastre a URL do site em Authentication > URL Configuration no Supabase.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Segurança
+
+- Isolamento entre espaços garantido por RLS e funções no banco; toda tabela de dados tem `workspace_id`.
+- Autorização por perfil avaliada no banco; a interface só esconde o que não se aplica.
+- Sem telas de cadastro: as contas são criadas pelo proprietário no painel do Supabase.
+- Sem `dangerouslySetInnerHTML`, sem segredos no repositório e exportação CSV protegida contra injeção de fórmula.
+- Comprovantes em armazenamento privado, com links assinados de 1 hora.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Roadmap
+
+- [x] Base do repositório, licença e regras de contribuição
+- [ ] Base de interface, tema e navegação
+- [ ] Autenticação e espaços
+- [ ] Lançamentos e aprovações
+- [ ] Projetos, Visão geral e Portfólio
+- [ ] Relatórios e exportação
+- [ ] Administração
+- [ ] Qualidade, acessibilidade e deploy
+- [ ] Revisão de segurança
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
+
+## Contribuindo
+
+Depois de clonar, ative os ganchos do repositório:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+O gancho `commit-msg` recusa mensagens que mencionem IA ou coautoria. Se ele recusar, reescreva a mensagem; não contorne com `--no-verify`.
+
+- Commits em inglês, curtos, no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/).
+- Antes de cada commit: `npm run typecheck && npm run lint && npm test`.
+- Nada de segredos: apenas `.env.example` é versionado.
+
+<p align="right"><a href="#top">voltar ao topo</a></p>
