@@ -44,7 +44,7 @@ function Sidebar() {
 
       <WorkspaceSwitcherDesktop />
 
-      <div className={s.navList}>
+      <div className={`${s.navList} ${s.navScroll}`}>
         {items.map((it) => {
           const n = pendingFor(it.key, current.pending)
           return (
