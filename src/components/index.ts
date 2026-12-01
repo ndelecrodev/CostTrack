@@ -1,5 +1,5 @@
 export { Button, IconButton } from './Button'
-export { Checkbox, Field, Select } from './Field'
+export { Checkbox, Field, PasswordField, Select } from './Field'
 export { Switch } from './Switch'
 export { Tabs } from './Tabs'
 export { Table } from './Table'

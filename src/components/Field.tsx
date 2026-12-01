@@ -1,6 +1,8 @@
+import { Eye, EyeOff } from 'lucide-react'
 import {
   forwardRef,
   useId,
+  useState,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
@@ -45,10 +47,12 @@ export interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string
   help?: string
   error?: string
+  /** 48px control with 16px text (login and recovery screens). */
+  large?: boolean
 }
 
 export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
-  { label, help, error, id: idProp, ...rest },
+  { label, help, error, large, id: idProp, ...rest },
   ref,
 ) {
   const auto = useId()
@@ -59,13 +63,46 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         {...rest}
         ref={ref}
         id={id}
-        className={s.control}
+        className={`${s.control} ${large ? s.controlLg : ''}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, help, error)}
       />
     </FieldShell>
   )
 })
+
+/** Password input with a show/hide toggle. */
+export const PasswordField = forwardRef<HTMLInputElement, Omit<FieldProps, 'type'>>(
+  function PasswordField({ label, help, error, large, id: idProp, ...rest }, ref) {
+    const auto = useId()
+    const id = idProp ?? auto
+    const [shown, setShown] = useState(false)
+    return (
+      <FieldShell label={label} help={help} error={error} id={id}>
+        <div className={s.pwWrap}>
+          <input
+            {...rest}
+            ref={ref}
+            id={id}
+            type={shown ? 'text' : 'password'}
+            className={`${s.control} ${large ? s.controlLg : ''} ${s.pwInput}`}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy(id, help, error)}
+          />
+          <button
+            type="button"
+            className={s.pwToggle}
+            aria-label={shown ? 'Ocultar senha' : 'Mostrar senha'}
+            aria-pressed={shown}
+            onClick={() => setShown((v) => !v)}
+          >
+            {shown ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
+          </button>
+        </div>
+      </FieldShell>
+    )
+  },
+)
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label: string
