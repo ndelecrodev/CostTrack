@@ -4,5 +4,5 @@ handoff/
 !.env.example
 node_modules/
 dist/
-.claude/settings.local.json
+.claude/
 *.log
