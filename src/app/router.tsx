@@ -3,6 +3,7 @@ import { LoginPage } from '@/features/auth/LoginPage'
 import { NewPasswordPage } from '@/features/auth/NewPasswordPage'
 import { RecoverPage } from '@/features/auth/RecoverPage'
 import { ApprovalsPage } from '@/features/approvals/ApprovalsPage'
+import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { ExpensesPage } from '@/features/expenses/ExpensesPage'
 import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage'
 import { ProjectsPage } from '@/features/projects/ProjectsPage'
@@ -51,7 +52,7 @@ export function AppRoutes() {
           {/* Workspace screens */}
           <Route path="/e/:ws" element={<WorkspaceRoute />}>
             <Route element={<Shell />}>
-              <Route index element={<PagePlaceholder title="Visão geral" />} />
+              <Route index element={<DashboardPage />} />
               <Route path="lancamentos" element={<ExpensesPage />} />
               <Route path="lancamentos/novo" element={<ExpensesPage mode="new" />} />
               <Route path="lancamentos/:id" element={<ExpensesPage mode="edit" />} />
