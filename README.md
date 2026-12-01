@@ -201,8 +201,12 @@ git config core.hooksPath .githooks
 
 O gancho `commit-msg` recusa mensagens que mencionem IA ou coautoria. Se ele recusar, reescreva a mensagem; não contorne com `--no-verify`.
 
-- Commits em inglês, curtos, no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/).
-- Antes de cada commit: `npm run typecheck && npm run lint && npm test`.
+- Nada vai direto para a `main`: cada assunto novo tem uma branch própria (`feat/`, `fix/`, `chore/`, `docs/`, `refactor/`, `test/`, `ci/`) criada a partir da `main` e volta por Pull Request com merge por squash.
+- Commits em inglês, curtos, no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), por exemplo `feat(expenses): add bulk mark as paid`.
+- O título da PR segue o mesmo padrão e é validado pelo CI. Antes de abrir: `npm run typecheck && npm run lint && npm test`.
+- Cada merge na `main` atualiza um rascunho de release; publicá-lo cria a tag `vX.Y.Z`.
 - Nada de segredos: apenas `.env.example` é versionado.
+
+Os detalhes estão em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <p align="right"><a href="#top">voltar ao topo</a></p>
