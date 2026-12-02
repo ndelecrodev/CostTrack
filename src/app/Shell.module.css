@@ -27,7 +27,6 @@
   inset: 0 auto 0 0;
   width: 248px;
   padding: 24px 16px;
-  overflow-x: clip;
   transition:
     width 0.18s ease,
     box-shadow 0.18s ease;
@@ -37,13 +36,18 @@
   background: var(--surface);
   border-right: 1px solid var(--line);
 }
+/* Content keeps one width in every state; the sidebar only reveals more or less of it. */
+.sidebar > * {
+  width: 216px;
+  flex: 0 0 auto;
+}
 /* Only the menu scrolls, so the workspace popover can extend past the sidebar edge. */
 .navScroll {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   /* Push the scrollbar to the sidebar edge instead of leaving it inside the padding. */
-  margin-right: -16px;
+  width: 232px;
   padding-right: 16px;
   /* Slim and quiet: invisible until the menu is hovered or focused. */
   scrollbar-width: thin;
@@ -84,7 +88,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 8px;
+  padding: 0 0 0 6px;
   color: var(--text);
 }
 .brand:hover {
@@ -132,7 +136,7 @@
 .switchBtn {
   width: 100%;
   min-height: 52px;
-  padding: 8px 10px;
+  padding: 8px 10px 8px 7px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -287,7 +291,7 @@
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 12px 0 14px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
@@ -325,7 +329,7 @@
   align-items: center;
   gap: 12px;
   min-height: 48px;
-  padding: 0 8px;
+  padding: 0 0 0 6px;
   border-radius: 8px;
   color: var(--text);
 }
@@ -484,58 +488,60 @@
 }
 
 /* ---------- Collapsing rail (menu not pinned) ----------
-   Away from the mouse and focus the menu is a slim rail of icons; over it (or focused) it opens on top
-   of the page. .rl = text kept for screen readers, .rh = controls shown only when open. */
+   Away from the mouse and focus the menu is a slim rail; over it (or focused) it opens on top of the
+   page. Only the width animates: labels fade in once there is room, icons never move.
+   .rl = text that fades, .rh = controls that fade (still in the accessibility tree). */
+.rl,
+.eyebrowLabel,
+.navHead,
+.switchBtn > svg,
+.rh {
+  transition: opacity 0.12s ease 0.07s;
+}
+.rl:not(.brandText) {
+  white-space: nowrap;
+}
 .sidebar[data-pinned='false'] {
   width: 80px;
+  clip-path: inset(0);
+  transition:
+    width 0.18s ease,
+    box-shadow 0.18s ease,
+    clip-path 0.18s ease;
 }
 .sidebar[data-pinned='false']:hover,
 .sidebar[data-pinned='false']:has(:focus-visible) {
   width: 248px;
   box-shadow: 0 12px 32px rgba(16, 24, 40, 0.22);
+  /* open: let the workspace popover and the shadow reach outside, but only after the width has grown */
+  clip-path: inset(-40px -340px -40px 0);
+  transition:
+    width 0.18s ease,
+    box-shadow 0.18s ease,
+    clip-path 0s linear 0.18s;
 }
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .rl {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .rh,
+.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .rl,
 .sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .eyebrowLabel,
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .switchBtn > svg {
-  display: none;
+.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .navHead,
+.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .switchBtn > svg,
+.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .rh {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s;
 }
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .brand {
-  justify-content: center;
-  padding: 0;
-}
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .switchBtn {
-  justify-content: center;
-  padding: 8px 0;
-}
+/* pending approvals become a dot on the icon while the menu is a rail */
 .sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .navLink {
   position: relative;
-  justify-content: center;
-  padding: 0;
 }
 .sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .badge {
   position: absolute;
   top: 8px;
-  right: 6px;
+  left: 28px;
   min-width: 10px;
   width: 10px;
   height: 10px;
   padding: 0;
   font-size: 0;
-}
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .userLink {
-  justify-content: center;
-  padding: 0;
-}
-.sidebar[data-pinned='false']:not(:hover):not(:has(:focus-visible)) .userRow {
-  justify-content: center;
 }
 
 @media (max-width: 899.98px) {
