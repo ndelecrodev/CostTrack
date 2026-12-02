@@ -161,9 +161,16 @@ describe('workspace shell', () => {
     expect(screen.queryByRole('link', { name: /Aprovações/ })).not.toBeInTheDocument()
   })
 
-  it('switches theme and persists it', async () => {
+  it('has no theme switch in the shell (it lives in the profile)', async () => {
     renderAt('/e/aurora')
-    await userEvent.click(await screen.findByRole('button', { name: 'Tema Escuro' }))
+    await screen.findByRole('heading', { level: 1, name: 'Visão geral' })
+    expect(screen.queryByRole('group', { name: 'Tema da interface' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Alternar tema/ })).not.toBeInTheDocument()
+  })
+
+  it('switches theme and persists it from the profile', async () => {
+    renderAt('/perfil')
+    await userEvent.click(await screen.findByRole('radio', { name: 'Escuro' }))
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
     expect(localStorage.getItem('costtrack-theme')).toBe('dark')
   })

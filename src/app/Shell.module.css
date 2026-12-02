@@ -279,32 +279,6 @@
   flex-direction: column;
   gap: 12px;
 }
-.themeGroup {
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 10px;
-  background: var(--line-soft);
-}
-.themeBtn {
-  flex: 1;
-  height: 36px;
-  border: 0;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-  font: 500 12px var(--font);
-  background: transparent;
-  color: var(--text-3);
-}
-.themeBtn[aria-pressed='true'] {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow);
-}
 .userRow {
   display: flex;
   align-items: center;
