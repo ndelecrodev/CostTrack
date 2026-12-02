@@ -536,6 +536,216 @@ mustDeny(
   check('other', 'portfolio does not list WS_A', !leaked, 'WS_A appeared in portfolio_overview')
 }
 
+console.log('\n== logos and photos (public "avatars" bucket) ==')
+const sub = (token) => JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).sub
+const PNG_1PX = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+)
+async function upload(token, path, bytes, type) {
+  const res = await fetch(`${URL_}/storage/v1/object/avatars/${path}`, {
+    method: 'POST',
+    headers: {
+      apikey: env.SUPABASE_ANON_KEY,
+      authorization: `Bearer ${token ?? env.SUPABASE_ANON_KEY}`,
+      'content-type': type,
+    },
+    body: bytes,
+  })
+  const text = await res.text()
+  return { status: res.status, json: null, text }
+}
+const stamp = Date.now().toString(36)
+const uidAdmin = sub(tokens.admin)
+const uidLeitor = sub(tokens.leitor)
+const rejected = (r) => r.status >= 400
+const tryUpload = async (who, token, path, bytes, type, what) =>
+  check(
+    who,
+    what,
+    rejected(await upload(token, path, bytes, type)),
+    `upload to ${path} was accepted`,
+  )
+
+await tryUpload(
+  'anon',
+  null,
+  `workspaces/${WS_A}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  'upload a logo',
+)
+await tryUpload(
+  'anon',
+  null,
+  `users/${uidAdmin}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  'upload a photo',
+)
+await tryUpload(
+  'leitor',
+  tokens.leitor,
+  `workspaces/${WS_A}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  'upload a workspace logo',
+)
+await tryUpload(
+  'gestor',
+  tokens.gestor,
+  `workspaces/${WS_A}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  'upload a workspace logo',
+)
+await tryUpload(
+  'other',
+  tokens.other,
+  `workspaces/${WS_A}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  'upload a logo into WS_A',
+)
+await tryUpload(
+  'leitor',
+  tokens.leitor,
+  `users/${uidAdmin}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  "upload into someone else's photo folder",
+)
+await tryUpload(
+  'admin',
+  tokens.admin,
+  `users/${uidLeitor}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  "upload into another person's photo folder (even as admin)",
+)
+await tryUpload(
+  'admin',
+  tokens.admin,
+  `receipts/${WS_A}/p-${stamp}.png`,
+  PNG_1PX,
+  'image/png',
+  'upload outside the allowed folders',
+)
+await tryUpload(
+  'admin',
+  tokens.admin,
+  `workspaces/${WS_A}/p-${stamp}.svg`,
+  Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>'),
+  'image/svg+xml',
+  'upload an SVG as logo',
+)
+await tryUpload(
+  'admin',
+  tokens.admin,
+  `workspaces/${WS_A}/p-${stamp}.html`,
+  Buffer.from('<script>alert(1)</script>'),
+  'text/html',
+  'upload HTML as logo',
+)
+await tryUpload(
+  'admin',
+  tokens.admin,
+  `workspaces/${WS_A}/p-${stamp}.png`,
+  Buffer.alloc(1_100_000, 1),
+  'image/png',
+  'upload a file over 1 MB',
+)
+mustDeny(
+  'leitor',
+  'list the avatars bucket',
+  await call(tokens.leitor, 'POST', '/storage/v1/object/list/avatars', {
+    prefix: 'workspaces/',
+    limit: 5,
+  }),
+)
+mustDeny(
+  'other',
+  'list the avatars bucket',
+  await call(tokens.other, 'POST', '/storage/v1/object/list/avatars', {
+    prefix: `workspaces/${WS_A}/`,
+    limit: 5,
+  }),
+)
+mustDeny(
+  'leitor',
+  'rpc set_workspace_logo',
+  await call(tokens.leitor, 'POST', '/rest/v1/rpc/set_workspace_logo', {
+    p_id: WS_A,
+    p_path: `workspaces/${WS_A}/x.png`,
+  }),
+)
+mustDeny(
+  'gestor',
+  'rpc set_workspace_logo',
+  await call(tokens.gestor, 'POST', '/rest/v1/rpc/set_workspace_logo', {
+    p_id: WS_A,
+    p_path: `workspaces/${WS_A}/x.png`,
+  }),
+)
+mustDeny(
+  'other',
+  'rpc set_workspace_logo(WS_A)',
+  await call(tokens.other, 'POST', '/rest/v1/rpc/set_workspace_logo', {
+    p_id: WS_A,
+    p_path: `workspaces/${WS_A}/x.png`,
+  }),
+)
+{
+  const r = await call(tokens.admin, 'POST', '/rest/v1/rpc/set_workspace_logo', {
+    p_id: WS_A,
+    p_path: `workspaces/${WS_B}/x.png`,
+  })
+  check(
+    'admin',
+    "set_workspace_logo refuses another workspace's path",
+    r.status >= 400,
+    `HTTP ${r.status}`,
+  )
+  const r2 = await call(tokens.admin, 'POST', '/rest/v1/rpc/set_workspace_logo', {
+    p_id: WS_A,
+    p_path: `../../receipts/x.png`,
+  })
+  check(
+    'admin',
+    'set_workspace_logo refuses a path that escapes the folder',
+    r2.status >= 400,
+    `HTTP ${r2.status}`,
+  )
+}
+mustDeny(
+  'gestor',
+  'write logo_path directly',
+  await call(tokens.gestor, 'PATCH', `/rest/v1/workspaces?id=eq.${WS_A}`, {
+    logo_path: `workspaces/${WS_A}/x.png`,
+  }),
+)
+mustDeny(
+  'admin',
+  'write logo_path directly (only the function may)',
+  await call(tokens.admin, 'PATCH', `/rest/v1/workspaces?id=eq.${WS_A}`, {
+    logo_path: `workspaces/${WS_A}/x.png`,
+  }),
+)
+mustDeny(
+  'leitor',
+  "point own photo at someone else's file",
+  await call(tokens.leitor, 'PATCH', `/rest/v1/profiles?id=eq.${uidLeitor}`, {
+    avatar_path: `users/${uidAdmin}/x.png`,
+  }),
+)
+mustDeny(
+  'leitor',
+  "change someone else's photo",
+  await call(tokens.leitor, 'PATCH', `/rest/v1/profiles?id=eq.${uidAdmin}`, {
+    avatar_path: `users/${uidAdmin}/x.png`,
+  }),
+)
+
 if (WRITE) {
   console.log('\n== gestor creates data (marked, removed afterwards) ==')
   const mk = (amount, status) =>
