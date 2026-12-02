@@ -26,6 +26,7 @@
   --ok: #067647;
   --ok-bg: #ecfdf3;
   --ok-border: #abefc6;
+  --required: #c2410c;
   --warn: #b54708;
   --warn-bg: #fffaeb;
   --warn-border: #fedf89;
@@ -66,6 +67,7 @@
   --ok: #47cd89;
   --ok-bg: #0e2a20;
   --ok-border: #1d5c43;
+  --required: #ff8a4c;
   --warn: #fdb022;
   --warn-bg: #2f2308;
   --warn-border: #6b4a0e;
