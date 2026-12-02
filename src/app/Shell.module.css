@@ -37,6 +37,16 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  /* Push the scrollbar to the sidebar edge instead of leaving it inside the padding. */
+  margin-right: -16px;
+  padding-right: 16px;
+  /* Slim and quiet: invisible until the menu is hovered or focused. */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.navScroll:hover,
+.navScroll:focus-within {
+  scrollbar-color: var(--line-strong) transparent;
 }
 .brand {
   display: flex;
