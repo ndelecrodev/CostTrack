@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
 import s from './ui.module.css'
 
 export interface TabItem {
@@ -16,6 +16,11 @@ interface TabsProps {
 
 export function Tabs({ items, value, onChange, label, idPrefix = 'tab' }: TabsProps) {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
+
+  // On a narrow screen the row scrolls: keep the selected tab visible.
+  useEffect(() => {
+    refs.current[value]?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+  }, [value])
 
   const onKeyDown = (e: KeyboardEvent) => {
     const i = items.findIndex((t) => t.id === value)

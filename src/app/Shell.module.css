@@ -164,7 +164,7 @@
   height: 24px;
   flex: 0 0 24px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 11px;
 }
 .avatarLg {
   width: 36px;
@@ -570,6 +570,7 @@
     border-bottom: 1px solid var(--line);
   }
   .mobileBrand {
+    position: relative;
     width: 32px;
     height: 32px;
     flex: 0 0 32px;
@@ -582,6 +583,12 @@
   }
   .mobileBrand:hover {
     text-decoration: none;
+  }
+  /* the logo stays small, the tappable area does not */
+  .mobileBrand::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
   }
   .pill {
     flex: 1;
@@ -620,7 +627,7 @@
     border: 0;
     background: transparent;
     color: var(--text-3);
-    font: 500 11px var(--font);
+    font: 500 12px var(--font);
     cursor: pointer;
   }
   .tab:hover {

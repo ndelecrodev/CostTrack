@@ -158,7 +158,7 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
               role="region"
               aria-label="Tabela com rolagem horizontal"
             >
-              <table className={s.table}>
+              <table className={`${s.table} rtable`}>
                 <caption className="sr-only">
                   Orçamento e realizado por categoria neste projeto
                 </caption>
@@ -183,9 +183,13 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
                     return (
                       <tr key={c.category_id}>
                         <th scope="row">{c.category_name}</th>
-                        <td className={`${s.right} ${s.num} ${s.dim}`}>{formatBRL(c.orcamento)}</td>
-                        <td className={`${s.right} ${s.num}`}>{formatBRL(c.realizado)}</td>
-                        <td className={s.useCell}>
+                        <td className={`${s.right} ${s.num} ${s.dim}`} data-label="Orçado">
+                          {formatBRL(c.orcamento)}
+                        </td>
+                        <td className={`${s.right} ${s.num}`} data-label="Realizado">
+                          {formatBRL(c.realizado)}
+                        </td>
+                        <td className={s.useCell} data-label="Uso">
                           <div className={s.useBar}>
                             <div className={s.track} aria-hidden="true">
                               <div
@@ -215,6 +219,7 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
           </h2>
           <Link
             to={{ pathname: `/e/${ws}/lancamentos`, search: `?projeto=${p.id}` }}
+            className="tapLink"
             style={{ fontWeight: 600 }}
           >
             Ver todos
@@ -235,7 +240,7 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
             role="region"
             aria-label="Tabela com rolagem horizontal"
           >
-            <table className={s.table}>
+            <table className={`${s.table} rtable`}>
               <caption className="sr-only">Últimos lançamentos do projeto</caption>
               <thead>
                 <tr>
@@ -250,8 +255,10 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
               <tbody>
                 {expenses.data.rows.map((r) => (
                   <tr key={r.id}>
-                    <td className={s.date}>{formatDate(r.occurred_on)}</td>
-                    <td>
+                    <td className={s.date} data-label="Data">
+                      {formatDate(r.occurred_on)}
+                    </td>
+                    <td data-label="">
                       <Link
                         to={`/e/${ws}/lancamentos/${r.id}`}
                         className={s.strong}
@@ -261,10 +268,12 @@ export function ProjectDetailPage({ mode = 'view' }: { mode?: 'view' | 'edit' })
                       </Link>
                       <div className={b.help}>{r.category_name}</div>
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <StatusChip status={r.status_display} />
                     </td>
-                    <td className={`${s.right} ${s.num} ${s.strong}`}>{formatBRL(r.amount_brl)}</td>
+                    <td className={`${s.right} ${s.num} ${s.strong}`} data-label="Valor">
+                      {formatBRL(r.amount_brl)}
+                    </td>
                   </tr>
                 ))}
               </tbody>

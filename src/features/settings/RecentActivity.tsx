@@ -27,7 +27,7 @@ export function RecentActivity({ ws }: { ws: string }) {
           </div>
         ))
       )}
-      <Link to={`/e/${ws}/atividade`} style={{ fontWeight: 600 }}>
+      <Link to={`/e/${ws}/atividade`} className="tapLink" style={{ fontWeight: 600 }}>
         Ver registro completo
       </Link>
     </aside>

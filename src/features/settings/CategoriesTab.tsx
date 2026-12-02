@@ -89,7 +89,7 @@ export function CategoriesTab({ ws }: { ws: string }) {
           role="region"
           aria-label="Tabela com rolagem horizontal"
         >
-          <table className={s.table}>
+          <table className={`${s.table} rtable`}>
             <caption className="sr-only">Categorias</caption>
             <thead>
               <tr>
@@ -106,16 +106,18 @@ export function CategoriesTab({ ws }: { ws: string }) {
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id}>
-                  <td>{c.name}</td>
-                  <td className={s.num}>{c.expenses}</td>
-                  <td>
+                  <td data-label="">{c.name}</td>
+                  <td className={s.num} data-label="Lançamentos">
+                    {c.expenses}
+                  </td>
+                  <td data-label="Situação">
                     {c.active ? (
                       <StatusChip status="pago" label="Ativa" />
                     ) : (
                       <StatusChip status="a_pagar" label="Inativa" />
                     )}
                   </td>
-                  <td>
+                  <td data-label="">
                     <IconButton label={`Editar ${c.name}`} onClick={() => open(c)}>
                       <Pencil size={18} aria-hidden="true" />
                     </IconButton>

@@ -352,7 +352,7 @@ export function PortfolioPage() {
           <h2 id="sp-title" className={s.h2}>
             Espaços
           </h2>
-          <Link to="/espacos" style={{ fontWeight: 600 }}>
+          <Link to="/espacos" className="tapLink" style={{ fontWeight: 600 }}>
             Gerenciar espaços
           </Link>
         </div>
