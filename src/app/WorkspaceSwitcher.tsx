@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Check } from 'lucide-react'
 import { STORAGE_KEYS } from '@/config'
+import { plural } from '@/lib/plural'
 import { Icon } from '@/components/Icon'
 import { Picture } from '@/components/Picture'
 import { useModal } from '@/components/useModal'
@@ -68,7 +69,10 @@ function WorkspaceList({ onDone, mobile }: ListProps) {
                 <span className={s.wsRole}>{ROLE_LABEL[w.role]}</span>
               </span>
               {w.pending > 0 && (
-                <span className={s.badge} aria-label={`${w.pending} aprovações pendentes`}>
+                <span
+                  className={s.badge}
+                  aria-label={`${w.pending} ${plural(w.pending, 'aprovação pendente', 'aprovações pendentes')}`}
+                >
                   {w.pending}
                 </span>
               )}

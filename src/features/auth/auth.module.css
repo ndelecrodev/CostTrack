@@ -114,6 +114,7 @@
 .labelRow {
   display: flex;
   justify-content: flex-end;
+  margin-top: 4px;
 }
 .linkLg {
   display: inline-flex;

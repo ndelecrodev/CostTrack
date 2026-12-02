@@ -7,6 +7,7 @@ const PRIVATE = [
   '/#/portfolio',
   '/#/espacos',
   '/#/perfil',
+  '/#/ajuda',
   '/#/e/aurora',
   '/#/e/aurora/lancamentos',
   '/#/e/aurora/aprovacoes',

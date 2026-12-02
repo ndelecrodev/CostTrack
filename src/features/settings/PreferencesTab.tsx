@@ -22,6 +22,7 @@ function PreferencesForm({ ws, initial }: { ws: string; initial: Settings }) {
   const [v, setV] = useState<PreferencesValues>(() => toValues(initial))
   const [errors, setErrors] = useState<PreferencesErrors>({})
   const [formError, setFormError] = useState('')
+  const dirty = JSON.stringify(v) !== JSON.stringify(toValues(initial))
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -82,7 +83,7 @@ function PreferencesForm({ ws, initial }: { ws: string; initial: Settings }) {
         </p>
       )}
       <div className={s.foot}>
-        <Button type="submit" loading={save.isPending}>
+        <Button type="submit" loading={save.isPending} disabled={!dirty}>
           Salvar preferências
         </Button>
       </div>

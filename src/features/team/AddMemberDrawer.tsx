@@ -66,75 +66,77 @@ export function AddMemberDrawer({
   }
 
   return (
-    <Drawer open title="Adicionar pessoa ao espaço" onClose={onClose}>
-      <form onSubmit={submit} noValidate className={s.form}>
-        <p className={b.help}>
-          O app não cria senhas. A conta nasce no Supabase; aqui você define o perfil dela em{' '}
-          {wsName}.
-        </p>
-        <ol className={s.steps}>
-          {STEPS.map(([title, text], i) => (
-            <li key={title}>
-              <span className={s.stepNum} aria-hidden="true">
-                {i + 1}
-              </span>
-              <div>
-                <div className={s.stepTitle}>{title}</div>
-                <div className={s.stepText}>{text}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div role="note" className={s.hint}>
-          <Info size={18} aria-hidden="true" />
-          <span>
-            O perfil vale <strong>só neste espaço</strong>: a mesma pessoa pode ser leitora aqui e
-            gestora em outro. Quem tem conta mas não participa de nenhum espaço não vê nenhum dado.
-            Para tirar o acesso, remova a pessoa do espaço.
-          </span>
-        </div>
-
-        <div className={s.formBlock}>
-          <h2 className={s.stepTitle}>Adicionar quem já tem conta</h2>
-          <Field
-            label="E-mail da conta"
-            type="email"
-            placeholder="pessoa@empresa.com"
-            autoComplete="off"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value)
-              setEmailError('')
-            }}
-            error={emailError}
-          />
-          <Select
-            label="Perfil"
-            value={role}
-            onChange={(e) => setRole(e.target.value as MemberRole)}
-          >
-            {(['leitor', 'gestor', 'admin'] as const).map((r) => (
-              <option key={r} value={r}>
-                {ROLE_OPTION_LABEL[r]}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        {error && (
-          <p role="alert" className={b.error}>
-            {error}
+    <Drawer open title="Adicionar pessoa ao espaço" onClose={onClose} confirmDiscard>
+      {(close) => (
+        <form onSubmit={submit} noValidate className={s.form}>
+          <p className={b.help}>
+            O app não cria senhas. A conta nasce no Supabase; aqui você define o perfil dela em{' '}
+            {wsName}.
           </p>
-        )}
-        <div className={s.formFoot}>
-          <Button variant="secondary" onClick={onClose}>
-            Cancelar
-          </Button>
-          <Button type="submit" loading={add.isPending}>
-            Adicionar ao espaço
-          </Button>
-        </div>
-      </form>
+          <ol className={s.steps}>
+            {STEPS.map(([title, text], i) => (
+              <li key={title}>
+                <span className={s.stepNum} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <div className={s.stepTitle}>{title}</div>
+                  <div className={s.stepText}>{text}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div role="note" className={s.hint}>
+            <Info size={18} aria-hidden="true" />
+            <span>
+              O perfil vale <strong>só neste espaço</strong>: a mesma pessoa pode ser leitora aqui e
+              gestora em outro. Quem tem conta mas não participa de nenhum espaço não vê nenhum
+              dado. Para tirar o acesso, remova a pessoa do espaço.
+            </span>
+          </div>
+
+          <div className={s.formBlock}>
+            <h2 className={s.stepTitle}>Adicionar quem já tem conta</h2>
+            <Field
+              label="E-mail da conta"
+              type="email"
+              placeholder="pessoa@empresa.com"
+              autoComplete="off"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value)
+                setEmailError('')
+              }}
+              error={emailError}
+            />
+            <Select
+              label="Perfil"
+              value={role}
+              onChange={(e) => setRole(e.target.value as MemberRole)}
+            >
+              {(['leitor', 'gestor', 'admin'] as const).map((r) => (
+                <option key={r} value={r}>
+                  {ROLE_OPTION_LABEL[r]}
+                </option>
+              ))}
+            </Select>
+          </div>
+
+          {error && (
+            <p role="alert" className={b.error}>
+              {error}
+            </p>
+          )}
+          <div className={s.formFoot}>
+            <Button variant="secondary" onClick={close}>
+              Cancelar
+            </Button>
+            <Button type="submit" loading={add.isPending}>
+              Adicionar ao espaço
+            </Button>
+          </div>
+        </form>
+      )}
     </Drawer>
   )
 }

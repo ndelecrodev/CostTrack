@@ -22,6 +22,7 @@ function SpaceForm({ space }: { space: Space }) {
   const [description, setDescription] = useState(space.description ?? '')
   const [error, setError] = useState('')
   const [confirm, setConfirm] = useState(false)
+  const changed = name.trim() !== space.name || description.trim() !== (space.description ?? '')
 
   async function update(archived: boolean, okMessage: string) {
     try {
@@ -92,7 +93,7 @@ function SpaceForm({ space }: { space: Space }) {
           onChange={(e) => setDescription(e.target.value)}
         />
         <div className={s.foot}>
-          <Button type="submit" loading={save.isPending}>
+          <Button type="submit" loading={save.isPending} disabled={!changed}>
             Salvar
           </Button>
         </div>

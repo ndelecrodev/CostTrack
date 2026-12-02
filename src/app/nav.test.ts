@@ -8,6 +8,7 @@ describe('navigation by role', () => {
     expect(keys(sidebarItems('admin', 'w1', 'Aurora'))).toEqual([
       'portfolio',
       'espacos',
+      'ajuda',
       'dashboard',
       'lancamentos',
       'aprovacoes',
@@ -54,7 +55,7 @@ describe('navigation by role', () => {
   })
 
   it('"Mais" sheet respects role', () => {
-    expect(keys(moreItems('leitor', 'w'))).toEqual(['portfolio', 'espacos', 'perfil'])
+    expect(keys(moreItems('leitor', 'w'))).toEqual(['portfolio', 'espacos', 'ajuda', 'perfil'])
     expect(keys(moreItems('admin', 'w'))).toContain('config')
   })
 })

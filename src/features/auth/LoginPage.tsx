@@ -113,11 +113,6 @@ export function LoginPage() {
               error={errors.email}
             />
             <div>
-              <div className={s.labelRow}>
-                <Link to="/recuperar" className={s.linkLg}>
-                  Esqueci minha senha
-                </Link>
-              </div>
               <PasswordField
                 large
                 label="Senha"
@@ -127,6 +122,11 @@ export function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 error={errors.password}
               />
+              <div className={s.labelRow}>
+                <Link to="/recuperar" className={s.linkLg}>
+                  Esqueci minha senha
+                </Link>
+              </div>
             </div>
             <Button type="submit" size="lg" block loading={loading}>
               {loading ? 'Entrando…' : 'Entrar'}

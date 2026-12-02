@@ -9,6 +9,9 @@ export function getSupabase(): SupabaseClient | null {
   const env = readEnv()
   client = env
     ? createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY, {
+        // supabase-js retries failed reads three times (1 s, 2 s, 4 s) and React Query retries again:
+        // a lost connection would sit on a skeleton for ~20 s. One quick retry (in main.tsx) is enough.
+        db: { retry: false },
         auth: {
           flowType: 'pkce',
           persistSession: true,

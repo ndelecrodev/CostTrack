@@ -10,7 +10,9 @@ import { Pagination } from '@/components/Pagination'
 import { Skeleton } from '@/components/Skeleton'
 import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
+import { isTyping } from '@/lib/dom'
 import { friendlyError } from '@/lib/errors'
+import { count } from '@/lib/plural'
 import { formatBRL, sumMoney } from '@/lib/money'
 import { useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import type { ExpenseRow } from './api'
@@ -42,17 +44,6 @@ import s from './expenses.module.css'
 const EMPTY_SET: ReadonlySet<string> = new Set()
 
 export type ExpensesMode = 'list' | 'new' | 'edit' | 'receipt'
-
-function isTyping(target: EventTarget | null): boolean {
-  const el = target as HTMLElement | null
-  if (!el) return false
-  return (
-    el.tagName === 'INPUT' ||
-    el.tagName === 'TEXTAREA' ||
-    el.tagName === 'SELECT' ||
-    el.isContentEditable
-  )
-}
 
 export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
   const { current, user } = useWorkspace()
@@ -266,7 +257,11 @@ export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
         </div>
       )}
 
-      <section className={s.panel} aria-label="Lista de lançamentos">
+      <section
+        className={`${s.panel} ${list.isFetching && !list.isPending ? s.refreshing : ''}`}
+        aria-label="Lista de lançamentos"
+        aria-busy={list.isFetching}
+      >
         <ExpenseFilters
           ref={searchRef}
           params={params}
@@ -377,7 +372,7 @@ export function ExpensesPage({ mode = 'list' }: { mode?: ExpensesMode }) {
         {rows.length > 0 && (
           <div className={s.foot}>
             <span className={s.footText} aria-live="polite">
-              {rows.length} de {total} lançamentos · total exibido{' '}
+              {rows.length} de {count(total, 'lançamento', 'lançamentos')} · total exibido{' '}
               <strong>{formatBRL(shownTotal)}</strong>
               {inApproval.gt(0) && (
                 <span className={s.hint}> (inclui {formatBRL(inApproval)} em aprovação)</span>

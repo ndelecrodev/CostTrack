@@ -13,6 +13,7 @@ import b from '@/components/ui.module.css'
 import { useMembers } from '@/features/team/hooks'
 import { useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import { friendlyError } from '@/lib/errors'
+import { count } from '@/lib/plural'
 import s from './activity.module.css'
 import { EMPTY_FILTER, EXPORT_LIMIT, fetchActivityForExport, type ActivityFilter } from './api'
 import { useActivity } from './hooks'
@@ -233,7 +234,7 @@ function ActivityView() {
             </div>
             <div className={s.foot}>
               <span>
-                {rows.length} de {total.toLocaleString('pt-BR')} registros
+                {rows.length} de {count(total, 'registro', 'registros')}
               </span>
               <Pagination page={page} totalPages={totalPages} onChange={setPage} />
             </div>

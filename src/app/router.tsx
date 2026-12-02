@@ -12,6 +12,7 @@ import {
   RequireAuth,
   WorkspaceRoute,
 } from './guards'
+import { RouteEffects } from './RouteEffects'
 import { Shell } from './Shell'
 
 // Screens load on demand so the first paint only carries what the login and shell need.
@@ -45,6 +46,9 @@ const SpacesPage = lazy(() =>
 const ActivityPage = lazy(() =>
   import('@/features/activity/ActivityPage').then((m) => ({ default: m.ActivityPage })),
 )
+const HelpPage = lazy(() =>
+  import('@/features/help/HelpPage').then((m) => ({ default: m.HelpPage })),
+)
 const ProfilePage = lazy(() =>
   import('@/features/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })),
 )
@@ -55,6 +59,7 @@ const SettingsPage = lazy(() =>
 export function AppRoutes() {
   return (
     <Suspense fallback={<div role="status" aria-label="Carregando" />}>
+      <RouteEffects />
       <Routes>
         {/* Public */}
         <Route path="/entrar" element={<LoginPage />} />
@@ -76,6 +81,7 @@ export function AppRoutes() {
                 <Route path="/espacos" element={<SpacesPage />} />
                 <Route path="/espacos/novo" element={<SpacesPage newOpen />} />
                 <Route path="/perfil" element={<ProfilePage />} />
+                <Route path="/ajuda" element={<HelpPage />} />
               </Route>
             </Route>
 

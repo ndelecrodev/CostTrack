@@ -31,6 +31,7 @@ function NameCard({ profile }: { profile: Profile }) {
   const toast = useToast()
   const [name, setName] = useState(profile.full_name)
   const [error, setError] = useState('')
+  const changed = name.trim() !== profile.full_name
   const save = useMutation({
     mutationFn: (v: string) => updateOwnName(profile.id, v),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['account'] }),
@@ -95,7 +96,7 @@ function NameCard({ profile }: { profile: Profile }) {
         help="Só o administrador altera o e-mail, no painel do Supabase."
       />
       <div className={s.foot}>
-        <Button type="submit" loading={save.isPending}>
+        <Button type="submit" loading={save.isPending} disabled={!changed}>
           Salvar nome
         </Button>
       </div>
