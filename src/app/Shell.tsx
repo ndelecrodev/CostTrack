@@ -6,22 +6,12 @@ import { BrandMark } from '@/components/BrandMark'
 import { Icon } from '@/components/Icon'
 import { useModal } from '@/components/useModal'
 import { useAuth } from '@/features/auth/AuthProvider'
-import { THEME_CYCLE, useTheme, type ThemePreference } from '@/lib/theme'
 import { workspaceColor } from '@/features/workspaces/avatar'
 import { useOptionalWorkspace, useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import { ICON_PATHS, ROLE_LABEL, mobileTabs, moreItems, sidebarItems, type NavKey } from './nav'
 import { WorkspaceSwitcherDesktop, WorkspaceSwitcherMobile } from './WorkspaceSwitcher'
 import { OfflineBanner } from './OfflineBanner'
 import s from './Shell.module.css'
-
-const THEME_META: Record<ThemePreference, { label: string; icon: string }> = {
-  light: {
-    label: 'Claro',
-    icon: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M12 1v2 M12 21v2 M4.2 4.2l1.4 1.4 M18.4 18.4l1.4 1.4 M1 12h2 M21 12h2 M4.2 19.8l1.4-1.4 M18.4 5.6l1.4-1.4',
-  },
-  dark: { label: 'Escuro', icon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' },
-  system: { label: 'Auto', icon: 'M2 4h20v13H2z M8 21h8 M12 17v4' },
-}
 
 function pendingFor(key: NavKey, pending: number): number {
   return key === 'aprovacoes' ? pending : 0
@@ -30,7 +20,6 @@ function pendingFor(key: NavKey, pending: number): number {
 function Sidebar() {
   const { user, current } = useWorkspace()
   const { signOut } = useAuth()
-  const { theme, setTheme } = useTheme()
   const items = sidebarItems(current.role, current.id, current.name)
   return (
     <nav className={s.sidebar} aria-label="Principal">
@@ -67,22 +56,6 @@ function Sidebar() {
       </div>
 
       <div className={s.sideFooter}>
-        <div role="group" aria-label="Tema da interface" className={s.themeGroup}>
-          {THEME_CYCLE.map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={s.themeBtn}
-              aria-pressed={theme === t}
-              aria-label={`Tema ${THEME_META[t].label}`}
-              title={`Tema ${THEME_META[t].label}`}
-              onClick={() => setTheme(t)}
-            >
-              <Icon path={THEME_META[t].icon} size={16} />
-              {THEME_META[t].label}
-            </button>
-          ))}
-        </div>
         <div className={s.userRow}>
           <Link to="/perfil" className={s.userLink}>
             <span className={s.userAvatar} aria-hidden="true">
@@ -112,7 +85,6 @@ function Sidebar() {
 function MobileChrome() {
   const { user, current } = useWorkspace()
   const { signOut } = useAuth()
-  const { theme, cycle } = useTheme()
   const [more, setMore] = useState(false)
   const location = useLocation()
   const closeMore = () => setMore(false)
@@ -132,14 +104,6 @@ function MobileChrome() {
           <BrandMark size={24} />
         </Link>
         <WorkspaceSwitcherMobile />
-        <button
-          type="button"
-          className={s.iconLink}
-          onClick={cycle}
-          aria-label={`Alternar tema. Agora: ${THEME_META[theme].label}`}
-        >
-          <Icon path={THEME_META[theme].icon} />
-        </button>
         <Link to="/perfil" className={s.iconLink}>
           <span className="sr-only">Meu perfil</span>
           <span
