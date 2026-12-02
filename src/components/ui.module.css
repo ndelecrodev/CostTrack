@@ -87,6 +87,10 @@
   font-weight: 500;
   color: var(--text-label);
 }
+.required {
+  color: var(--required);
+  font-weight: 700;
+}
 .control {
   width: 100%;
   min-height: 44px;

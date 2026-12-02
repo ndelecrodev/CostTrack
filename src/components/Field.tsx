@@ -17,11 +17,26 @@ interface FieldShellProps {
   children: ReactNode
 }
 
+/** A label written "Nome *" marks a required field; the asterisk gets its own colour. */
+export function splitRequired(label: string): { text: string; required: boolean } {
+  const m = /^(.*\S)\s*\*$/.exec(label)
+  return m ? { text: m[1] ?? label, required: true } : { text: label, required: false }
+}
+
 function FieldShell({ label, help, error, id, children }: FieldShellProps) {
+  const { text, required } = splitRequired(label)
   return (
     <div className={s.field}>
       <label className={s.label} htmlFor={id}>
-        {label}
+        {text}
+        {required && (
+          <>
+            {' '}
+            <span className={s.required} aria-hidden="true">
+              *
+            </span>
+          </>
+        )}
       </label>
       {children}
       {error ? (
@@ -65,6 +80,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         id={id}
         className={`${s.control} ${large ? s.controlLg : ''}`}
         aria-invalid={error ? true : undefined}
+        aria-required={splitRequired(label).required || undefined}
         aria-describedby={describedBy(id, help, error)}
       />
     </FieldShell>
@@ -124,6 +140,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         id={id}
         className={s.control}
         aria-invalid={error ? true : undefined}
+        aria-required={splitRequired(label).required || undefined}
         aria-describedby={describedBy(id, help, error)}
       >
         {children}
