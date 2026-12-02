@@ -318,9 +318,15 @@
 .userRow {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+/* smaller buttons beside the name, so the name has room */
+.userRow .iconLink {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
 }
 .userLink {
   flex: 1;

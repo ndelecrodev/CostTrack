@@ -17,6 +17,7 @@ export type NavKey =
   | 'equipe'
   | 'config'
   | 'perfil'
+  | 'ajuda'
 
 export interface NavItem {
   key: NavKey
@@ -39,6 +40,7 @@ export const ICON_PATHS: Record<NavKey | 'sair', string> = {
     'M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7 M21 20v-2a4 4 0 0 0-3-3.9 M16 3.1a3.5 3.5 0 0 1 0 6.8',
   config: 'M4 6h10 M18 6h2 M4 12h4 M12 12h8 M4 18h12 M20 18h0 M14 4v4 M8 10v4 M16 16v4',
   perfil: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+  ajuda: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01',
   sair: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
 }
 
@@ -59,6 +61,7 @@ export function sidebarItems(role: Role, wsId: string, wsName: string): NavItem[
   const all: NavItem[] = [
     { key: 'portfolio', label: 'Portfólio', to: '/portfolio', head: 'Plataforma' },
     { key: 'espacos', label: 'Espaços', to: '/espacos' },
+    { key: 'ajuda', label: 'Ajuda', to: '/ajuda' },
     { key: 'dashboard', label: 'Visão geral', to: base, head: wsName },
     { key: 'lancamentos', label: 'Lançamentos', to: `${base}/lancamentos` },
     { key: 'aprovacoes', label: 'Aprovações', to: `${base}/aprovacoes` },
@@ -94,6 +97,7 @@ export function moreItems(role: Role, wsId: string): NavItem[] {
     items.push({ key: 'equipe', label: 'Equipe', to: `${base}/equipe` })
     items.push({ key: 'config', label: 'Configurações', to: `${base}/configuracoes/categorias` })
   }
+  items.push({ key: 'ajuda', label: 'Ajuda', to: '/ajuda' })
   items.push({ key: 'perfil', label: 'Meu perfil', to: '/perfil' })
   return items
 }

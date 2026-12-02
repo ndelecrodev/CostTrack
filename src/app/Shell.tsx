@@ -1,14 +1,16 @@
-import { useState, type MouseEvent, type ReactNode } from 'react'
+import { Suspense, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LogOut, Monitor, Moon, Pin, PinOff, Sun } from 'lucide-react'
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/config'
 import { BrandMark } from '@/components/BrandMark'
 import { Icon } from '@/components/Icon'
+import { Skeleton } from '@/components/Skeleton'
 import { Picture } from '@/components/Picture'
 import { useModal } from '@/components/useModal'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { useTheme, type ThemePreference } from '@/lib/theme'
 import { useSidebarPinned } from '@/lib/sidebar'
+import { plural } from '@/lib/plural'
 import { workspaceColor } from '@/features/workspaces/avatar'
 import { useOptionalWorkspace, useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import { ICON_PATHS, ROLE_LABEL, mobileTabs, moreItems, sidebarItems, type NavKey } from './nav'
@@ -69,7 +71,10 @@ function Sidebar({ pinned, onTogglePin }: { pinned: boolean; onTogglePin: () => 
                 <Icon path={ICON_PATHS[it.key]} />
                 <span className={`${s.navLabel} ${s.rl}`}>{it.label}</span>
                 {n > 0 && (
-                  <span className={s.badge} aria-label={`${n} pendentes`}>
+                  <span
+                    className={s.badge}
+                    aria-label={`${n} ${plural(n, 'pendente', 'pendentes')}`}
+                  >
                     {n}
                   </span>
                 )}
@@ -194,7 +199,10 @@ function MobileChrome() {
               <Icon path={ICON_PATHS[t.key]} size={22} />
               <span>{t.label}</span>
               {n > 0 && (
-                <span className={s.tabBadge} aria-label={`${n} pendentes`}>
+                <span
+                  className={s.tabBadge}
+                  aria-label={`${n} ${plural(n, 'pendente', 'pendentes')}`}
+                >
                   {n}
                 </span>
               )}
@@ -223,6 +231,23 @@ function focusMain(e: MouseEvent<HTMLAnchorElement>) {
 }
 
 /** Layout for every workspace-scoped screen. */
+/** While a screen's code loads, the menu stays and the page shows the outline of what is coming. */
+function PageLoading() {
+  return (
+    <div
+      role="status"
+      aria-label="Carregando"
+      aria-busy="true"
+      style={{ display: 'grid', gap: 16 }}
+    >
+      <Skeleton width={220} height={28} />
+      <Skeleton width="min(360px, 100%)" height={16} />
+      <Skeleton height={110} />
+      <Skeleton height={240} />
+    </div>
+  )
+}
+
 export function Shell() {
   const { pinned, toggle } = useSidebarPinned()
   return (
@@ -234,7 +259,9 @@ export function Shell() {
       <MobileChrome />
       <main className={s.main} id="conteudo" tabIndex={-1}>
         <OfflineBanner />
-        <Outlet />
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )
