@@ -1,7 +1,7 @@
 import Decimal from 'decimal.js'
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from '@/components/Button'
-import { Drawer } from '@/components/Drawer'
+import { Drawer, useDrawerClose } from '@/components/Drawer'
 import { Field } from '@/components/Field'
 import { Skeleton } from '@/components/Skeleton'
 import { Dialog } from '@/components/Dialog'
@@ -98,7 +98,7 @@ export function ProjectFormDrawer({ ws, projectId, onClose, onSaved }: Props) {
   }
 
   return (
-    <Drawer open title={title} onClose={onClose}>
+    <Drawer open title={title} onClose={onClose} confirmDiscard>
       {content}
     </Drawer>
   )
@@ -114,6 +114,7 @@ interface BodyProps {
 }
 
 function FormBody({ ws, detail, categories, initial, onClose, onSaved }: BodyProps) {
+  const closeGuarded = useDrawerClose(onClose)
   const toast = useToast()
   const save = useSaveProject(ws)
   const formRef = useRef<HTMLFormElement>(null)
@@ -338,7 +339,7 @@ function FormBody({ ws, detail, categories, initial, onClose, onSaved }: BodyPro
           <span />
         )}
         <span className={s.footRight}>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={closeGuarded}>
             Cancelar
           </Button>
           <Button type="submit" loading={save.isPending}>
