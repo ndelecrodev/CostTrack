@@ -161,11 +161,26 @@ describe('workspace shell', () => {
     expect(screen.queryByRole('link', { name: /Aprovações/ })).not.toBeInTheDocument()
   })
 
-  it('has no theme switch in the shell (it lives in the profile)', async () => {
+  it('changes the theme from the user area of the menu', async () => {
     renderAt('/e/aurora')
-    await screen.findByRole('heading', { level: 1, name: 'Visão geral' })
+    const btn = await screen.findByRole('button', { name: /^Tema: .*Trocar$/ })
+    const before = localStorage.getItem('costtrack-theme')
+    await userEvent.click(btn)
+    expect(localStorage.getItem('costtrack-theme')).not.toBe(before)
     expect(screen.queryByRole('group', { name: 'Tema da interface' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /Alternar tema/ })).not.toBeInTheDocument()
+  })
+
+  it('pins and unpins the menu, remembering the choice', async () => {
+    renderAt('/e/aurora')
+    const nav = (await screen.findAllByRole('navigation', { name: 'Principal' }))[0] as HTMLElement
+    expect(nav).toHaveAttribute('data-pinned', 'true')
+    await userEvent.click(screen.getByRole('button', { name: 'Desafixar o menu lateral' }))
+    expect(nav).toHaveAttribute('data-pinned', 'false')
+    expect(localStorage.getItem('costtrack-sidebar')).toBe('0')
+    expect(screen.getByRole('button', { name: 'Fixar o menu lateral' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
   })
 
   it('switches theme and persists it from the profile', async () => {

@@ -122,7 +122,7 @@ export function WorkspaceSwitcherDesktop() {
         onClick={() => setOpen((v) => !v)}
       >
         <Avatar ws={current} />
-        <span className={s.wsText}>
+        <span className={`${s.wsText} ${s.rl}`}>
           <span className={s.wsName}>{current.name}</span>
           <span className={s.wsRole}>{ROLE_LABEL[current.role]}</span>
         </span>

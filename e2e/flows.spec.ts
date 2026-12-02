@@ -88,3 +88,41 @@ test.describe('main flows (signed in)', () => {
     }
   })
 })
+
+test.describe('collapsing menu (desktop only)', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) < 900, 'the rail exists only on desktop')
+
+  test('unpinned, it is a rail that opens on hover and keeps every link named', async ({
+    page,
+  }) => {
+    await mockBackend(page)
+    await page.goto('/#/e/aurora/lancamentos')
+    const nav = page.getByRole('navigation', { name: 'Principal' })
+    await expect(page.locator('h1').first()).toBeVisible()
+    expect((await nav.boundingBox())?.width).toBeGreaterThan(240)
+
+    await page.getByRole('button', { name: 'Desafixar o menu lateral' }).click()
+    await page.mouse.move(800, 400)
+    await expect.poll(async () => (await nav.boundingBox())?.width).toBeLessThan(100)
+    // icons only, yet screen readers still get the names
+    await expect(nav.getByRole('link', { name: 'Lançamentos' })).toBeAttached()
+
+    await page.mouse.move(20, 300)
+    await expect.poll(async () => (await nav.boundingBox())?.width).toBeGreaterThan(240)
+    await page.getByRole('button', { name: 'Fixar o menu lateral' }).click()
+    await page.mouse.move(800, 400)
+    await page.waitForTimeout(400)
+    expect((await nav.boundingBox())?.width).toBeGreaterThan(240)
+  })
+
+  test('the choice survives a reload', async ({ page }) => {
+    await mockBackend(page)
+    await page.goto('/#/e/aurora')
+    await page.getByRole('button', { name: 'Desafixar o menu lateral' }).click()
+    await page.reload()
+    await expect(page.getByRole('navigation', { name: 'Principal' })).toHaveAttribute(
+      'data-pinned',
+      'false',
+    )
+  })
+})
