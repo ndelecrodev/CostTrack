@@ -164,3 +164,43 @@ test.describe('workspace switcher popover (desktop only)', () => {
     })
   }
 })
+
+test.describe('orientation and safety nets', () => {
+  test.beforeEach(async ({ page }) => {
+    await mockBackend(page)
+  })
+
+  test('the browser tab names the screen', async ({ page }) => {
+    await page.goto('/#/e/aurora/lancamentos')
+    await expect(page).toHaveTitle('Lançamentos · CostTrack')
+    await page.goto('/#/perfil')
+    await expect(page).toHaveTitle('Meu perfil · CostTrack')
+  })
+
+  test('the ? key opens the help from any screen', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 900, 'needs a keyboard')
+    await page.goto('/#/e/aurora/aprovacoes')
+    await expect(page.locator('h1').first()).toBeVisible()
+    await page.keyboard.press('?')
+    await expect(page.getByRole('heading', { level: 1, name: 'Central de ajuda' })).toBeVisible()
+  })
+
+  test('closing a form after typing asks before discarding', async ({ page }) => {
+    await page.goto('/#/e/aurora/equipe/adicionar')
+    await page.getByLabel('E-mail da conta').fill('alguem@exemplo.com')
+    await page.getByRole('button', { name: 'Fechar' }).click()
+    const ask = page.getByRole('alertdialog', { name: 'Descartar o que você preencheu?' })
+    await expect(ask).toBeVisible()
+    await ask.getByRole('button', { name: 'Continuar editando' }).click()
+    await expect(page.getByLabel('E-mail da conta')).toHaveValue('alguem@exemplo.com')
+    await page.getByRole('button', { name: 'Cancelar' }).click()
+    await page.getByRole('button', { name: 'Descartar' }).click()
+    await expect(page).toHaveURL(/\/equipe$/)
+  })
+
+  test('a lost connection is explained, not shown as a generic failure', async ({ page }) => {
+    await page.route('**/rest/v1/expenses_view**', (r) => r.abort('failed'))
+    await page.goto('/#/e/aurora/lancamentos')
+    await expect(page.getByText('Sem conexão com o servidor')).toBeVisible()
+  })
+})
