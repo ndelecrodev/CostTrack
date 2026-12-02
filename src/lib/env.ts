@@ -1,7 +1,11 @@
 import { z } from 'zod'
 
 const schema = z.object({
-  VITE_SUPABASE_URL: z.string().url(),
+  // Only the origin matters: a path pasted by mistake (like /rest/v1/) would break every request.
+  VITE_SUPABASE_URL: z
+    .string()
+    .url()
+    .transform((u) => new URL(u).origin),
   VITE_SUPABASE_ANON_KEY: z.string().min(20),
 })
 
