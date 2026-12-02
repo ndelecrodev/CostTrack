@@ -12,7 +12,10 @@ import { ErrorBoundary } from './app/ErrorBoundary'
 import { AppRoutes } from './app/router'
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false, staleTime: 30_000 } },
+  defaultOptions: {
+    // One quick retry, then say what happened: a long wait on a skeleton looks like a frozen screen.
+    queries: { retry: 1, retryDelay: 700, refetchOnWindowFocus: false, staleTime: 30_000 },
+  },
 })
 
 watchSystemTheme()
