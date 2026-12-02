@@ -290,6 +290,11 @@ async function handle(route: Route): Promise<void> {
     return route.fulfill({ headers: CORS, json: {} })
   }
 
+  if (url.pathname.startsWith('/storage/v1/object/')) {
+    // uploads and removals of logos and photos
+    return route.fulfill({ headers: CORS, json: req.method() === 'DELETE' ? [] : { Key: 'ok' } })
+  }
+
   if (url.pathname.startsWith('/rest/v1/rpc/')) {
     return route.fulfill({ headers: CORS, json: rpc(url.pathname.split('/').pop() ?? '') })
   }

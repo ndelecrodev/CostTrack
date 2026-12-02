@@ -4,6 +4,7 @@ import { LogOut, Monitor, Moon, Pin, PinOff, Sun } from 'lucide-react'
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/config'
 import { BrandMark } from '@/components/BrandMark'
 import { Icon } from '@/components/Icon'
+import { Picture } from '@/components/Picture'
 import { useModal } from '@/components/useModal'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { useTheme, type ThemePreference } from '@/lib/theme'
@@ -82,7 +83,7 @@ function Sidebar({ pinned, onTogglePin }: { pinned: boolean; onTogglePin: () => 
         <div className={s.userRow}>
           <Link to="/perfil" className={s.userLink}>
             <span className={s.userAvatar} aria-hidden="true">
-              {user.initials}
+              <Picture path={user.avatarPath} initials={user.initials} />
             </span>
             <span className={`${s.userText} ${s.rl}`}>
               <span className={s.wsName}>{user.name}</span>
@@ -142,7 +143,7 @@ function MobileChrome() {
             className={s.userAvatar}
             style={{ width: 34, height: 34, flexBasis: 34, fontSize: 12 }}
           >
-            {user.initials}
+            <Picture path={user.avatarPath} initials={user.initials} />
           </span>
         </Link>
       </header>

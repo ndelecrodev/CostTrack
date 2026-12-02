@@ -3,11 +3,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '@/app/Shell'
 import { Button } from '@/components/Button'
 import { Field, PasswordField } from '@/components/Field'
+import { ImageField } from '@/components/ImageField'
+import { Picture } from '@/components/Picture'
 import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { updatePassword } from '@/features/auth/api'
 import { fieldErrors } from '@/features/auth/schemas'
+import { clearAvatar, setAvatar } from '@/features/images/api'
 import { workspaceInitials } from '@/features/workspaces/avatar'
 import { useAccount } from '@/features/workspaces/hooks'
 import type { Profile } from '@/features/workspaces/api'
@@ -59,15 +62,24 @@ function NameCard({ profile }: { profile: Profile }) {
       <h2 id="dados-title" className={s.h2}>
         Dados
       </h2>
-      <div className={s.who}>
-        <span className={s.avatar} aria-hidden="true">
-          {workspaceInitials(profile.full_name)}
-        </span>
-        <div>
-          <div style={{ fontWeight: 600 }}>{profile.full_name}</div>
-          {profile.is_owner && <div className={s.role}>Proprietário da plataforma</div>}
-        </div>
-      </div>
+      <ImageField
+        title="Sua foto"
+        help="Aparece no menu e na lista da equipe. PNG, JPG ou WebP; é recortada em quadrado."
+        hasImage={Boolean(profile.avatar_path)}
+        preview={
+          <Picture path={profile.avatar_path} initials={workspaceInitials(profile.full_name)} />
+        }
+        onUpload={async (image) => {
+          await setAvatar(profile.id, image, profile.avatar_path)
+          await qc.invalidateQueries({ queryKey: ['account'] })
+          toast.show('Foto atualizada.')
+        }}
+        onRemove={async () => {
+          await clearAvatar(profile.id, profile.avatar_path)
+          await qc.invalidateQueries({ queryKey: ['account'] })
+          toast.show('Foto removida.')
+        }}
+      />
       <Field
         label="Nome"
         value={name}
