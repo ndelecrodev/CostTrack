@@ -6,6 +6,7 @@ export interface WorkspaceSummary {
   name: string
   role: Role
   archived: boolean
+  logoPath?: string | null
   /** Pending approvals visible to this person in the workspace. */
   pending: number
 }
@@ -14,6 +15,7 @@ export interface CurrentUser {
   id: string
   name: string
   initials: string
+  avatarPath?: string | null
   isOwner: boolean
 }
 

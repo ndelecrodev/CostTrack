@@ -17,6 +17,7 @@ const memberRowSchema = z.object({
         email: z.string(),
         is_owner: z.boolean(),
         blocked: z.boolean(),
+        avatar_path: z.string().nullish(),
       })
       .nullable(),
   ),
@@ -31,6 +32,7 @@ export interface Member {
   role: MemberRole
   isOwner: boolean
   blocked: boolean
+  avatarPath?: string | null
   addedAt: string
   /** ISO time of the last sign-in recorded in the activity log, or null when never. */
   lastSeen: string | null
@@ -54,7 +56,9 @@ export async function fetchMembers(ws: string): Promise<Member[]> {
   const [members, logins] = await Promise.all([
     sb
       .from('workspace_members')
-      .select('user_id,role,created_at,profiles!user_id(full_name,email,is_owner,blocked)')
+      .select(
+        'user_id,role,created_at,profiles!user_id(full_name,email,is_owner,blocked,avatar_path)',
+      )
       .eq('workspace_id', ws),
     sb
       .from('audit_log')
@@ -78,6 +82,7 @@ export async function fetchMembers(ws: string): Promise<Member[]> {
       role: m.role,
       isOwner: m.profiles?.is_owner ?? false,
       blocked: m.profiles?.blocked ?? false,
+      avatarPath: m.profiles?.avatar_path ?? null,
       addedAt: m.created_at,
       lastSeen: last.get(m.user_id) ?? null,
     }))

@@ -11,6 +11,7 @@ import { StatusChip } from '@/components/StatusChip'
 import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
 import { friendlyError } from '@/lib/errors'
+import { Picture } from '@/components/Picture'
 import { workspaceInitials } from '@/features/workspaces/avatar'
 import { useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import type { Member, MemberRole } from './api'
@@ -174,7 +175,7 @@ export function TeamPage({ mode = 'list' }: { mode?: 'list' | 'add' }) {
                         <td>
                           <div className={s.person}>
                             <span className={s.avatar} aria-hidden="true">
-                              {workspaceInitials(m.name)}
+                              <Picture path={m.avatarPath} initials={workspaceInitials(m.name)} />
                             </span>
                             <div style={{ minWidth: 0 }}>
                               <div className={s.name}>{m.name}</div>
@@ -200,7 +201,7 @@ export function TeamPage({ mode = 'list' }: { mode?: 'list' | 'add' }) {
                   <article key={m.userId} role="listitem" className={s.card}>
                     <div className={s.person}>
                       <span className={s.avatar} aria-hidden="true">
-                        {workspaceInitials(m.name)}
+                        <Picture path={m.avatarPath} initials={workspaceInitials(m.name)} />
                       </span>
                       <div style={{ minWidth: 0 }}>
                         <div className={s.name}>{m.name}</div>

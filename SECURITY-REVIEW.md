@@ -1,6 +1,6 @@
 # Revisão de segurança
 
-Data: 01/12/2026 · Escopo: front-end (este repositório), política de conteúdo (CSP), pipeline de CI/deploy e o contrato com o banco (RLS, funções e storage do Supabase).
+Data: 01/12/2026 (atualizada com a revisão de logos e fotos) · Escopo: front-end (este repositório), política de conteúdo (CSP), pipeline de CI/deploy e o contrato com o banco (RLS, funções e storage do Supabase).
 
 > Tudo o que roda no navegador é público, inclusive a anon key. A segurança real está no banco. Esta revisão separa o que foi **verificado por mim** do que **depende de uma checagem sua** no Supabase.
 
@@ -14,6 +14,7 @@ Data: 01/12/2026 · Escopo: front-end (este repositório), política de conteúd
 | XSS | texto do banco aparece como texto; testado com 4 cargas em 6 campos |
 | Injeção de fórmula (CSV e Excel) | protegida e testada |
 | CSP | aplicada; sem violações em 12 telas e na exportação para Excel |
+| Logos e fotos (envio, exibição, armazenamento) | revisado: tipo real do arquivo, recorte e recompressão no navegador, caminhos validados, sem SVG; regras do banco cobertas pelo script de sondagem |
 | Isolamento entre espaços e papéis no banco | revisão das políticas feita; **testes reais contra o Supabase: ver a seção "Testes contra o banco real"** |
 
 ## 1. Dependências
@@ -83,7 +84,29 @@ Observações (não são falhas, mas você deve saber):
 
 _Pendente: depende de contas de teste e é executada por você, com `scripts/security-probe.mjs` (ver `scripts/` e o passo a passo na PR). As senhas ficam só no seu `.env.security`, ignorado pelo git, e nunca aparecem na saída._
 
-## 9. Pipeline
+## 9. Logos e fotos (revisão feita junto com o recurso)
+
+Escopo: bucket público `avatars`, colunas `logo_path` e `profiles.avatar_path`, função `set_workspace_logo` (`06_images.sql`) e o código de envio e exibição.
+
+**No navegador (verificado por testes unitários e de ponta a ponta)**
+- O arquivo é conferido pelos **primeiros bytes** (PNG, JPG ou WebP). O nome e o tipo declarado não valem: um SVG ou HTML renomeado para `.png` é recusado antes de qualquer envio.
+- Limites: 8 MB de entrada, no mínimo 32 × 32 e no máximo 50 milhões de pixels (evita imagens-bomba).
+- A imagem é **redesenhada num canvas** em 256 × 256 e reexportada (WebP ou PNG). Isso descarta metadados (EXIF, localização) e qualquer conteúdo embutido; o que sobe é sempre uma imagem limpa de poucos KB.
+- Os nomes dos arquivos são novos a cada envio (`upsert: false`): nada é sobrescrito e não há cache velho. O arquivo anterior é apagado em seguida; se o banco recusar a troca, o arquivo novo também é apagado.
+- A exibição só monta um endereço de imagem para caminhos no formato `workspaces|users/<uuid>/<arquivo>`, sempre sobre a origem do seu projeto. Qualquer outro valor (URL externa, `../`, `javascript:`) vira iniciais. A tag `<img>` usa `referrerpolicy="no-referrer"` e `alt` vazio.
+- A CSP já permite imagens só da origem do projeto; nenhuma mudança foi necessária e nenhum `blob:` é usado na exibição.
+
+**No banco (conferido na leitura do SQL; o script de sondagem agora também ataca essas regras)**
+- Só o administrador do espaço (ou o proprietário) envia a logo; cada pessoa só envia para a própria pasta; nada fora de `workspaces/` e `users/`.
+- O bucket aceita só PNG, JPG e WebP, até 1 MB (SVG e HTML são recusados pelo próprio Storage).
+- `logo_path` só é gravado pela função `set_workspace_logo`, que valida permissão e que o caminho pertence ao espaço; `avatar_path` só pelo dono da linha, e uma restrição (`check`) impede apontar para a pasta de outra pessoa.
+- Não há política de leitura, portanto **ninguém consegue listar** o bucket; o acesso é só por link direto.
+
+**Riscos aceitos**
+- **Imagem pública por link.** Quem tiver o endereço exato vê a imagem. Os nomes contêm um id aleatório e um carimbo de tempo, e o conteúdo é só logo e foto. Não envie nada sensível.
+- **Arquivos órfãos.** Se o navegador fechar entre o envio e a limpeza, sobra um arquivo de poucos KB no bucket. Não há risco de acesso a outros dados.
+
+## 10. Pipeline
 
 - Ações do GitHub fixadas por SHA; permissões mínimas (`contents: read`; só o job de publicação tem `pages: write` e `id-token: write`).
 - `persist-credentials: false` no checkout.

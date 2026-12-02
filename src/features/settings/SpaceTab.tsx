@@ -1,9 +1,14 @@
 import { useState, type FormEvent } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/Button'
 import { Dialog } from '@/components/Dialog'
 import { Field } from '@/components/Field'
+import { ImageField } from '@/components/ImageField'
+import { Picture } from '@/components/Picture'
 import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
+import { clearWorkspaceLogo, setWorkspaceLogo } from '@/features/images/api'
+import { workspaceColor, workspaceInitials } from '@/features/workspaces/avatar'
 import { friendlyError } from '@/lib/errors'
 import type { Space } from '@/features/workspaces/api'
 import { useAccount, useSetArchived } from '@/features/workspaces/hooks'
@@ -12,6 +17,7 @@ import s from './settings.module.css'
 function SpaceForm({ space }: { space: Space }) {
   const save = useSetArchived()
   const toast = useToast()
+  const qc = useQueryClient()
   const [name, setName] = useState(space.name)
   const [description, setDescription] = useState(space.description ?? '')
   const [error, setError] = useState('')
@@ -48,8 +54,29 @@ function SpaceForm({ space }: { space: Space }) {
     void update(space.archived, 'Espaço atualizado.')
   }
 
+  const refreshAccount = () => qc.invalidateQueries({ queryKey: ['account'] })
+
   return (
     <>
+      <div className={s.panelBody}>
+        <ImageField
+          title="Logo do espaço"
+          help="Aparece no menu, no seletor de espaço e no Portfólio. PNG, JPG ou WebP; ela é recortada em quadrado."
+          hasImage={Boolean(space.logo_path)}
+          frameColor={workspaceColor(space.id)}
+          preview={<Picture path={space.logo_path} initials={workspaceInitials(space.name)} />}
+          onUpload={async (image) => {
+            await setWorkspaceLogo(space.id, image, space.logo_path)
+            await refreshAccount()
+            toast.show('Logo atualizada.')
+          }}
+          onRemove={async () => {
+            await clearWorkspaceLogo(space.id, space.logo_path)
+            await refreshAccount()
+            toast.show('Logo removida.')
+          }}
+        />
+      </div>
       <form className={s.panelBody} onSubmit={submit} noValidate>
         <Field
           label="Nome do espaço"

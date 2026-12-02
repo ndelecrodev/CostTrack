@@ -83,6 +83,7 @@ function buildValue(
     name: s.name,
     role: s.role,
     archived: s.archived,
+    logoPath: s.logo_path ?? null,
     pending: pendingByWorkspace[s.id] ?? 0,
   })
   return {
@@ -90,6 +91,7 @@ function buildValue(
       id: account.profile.id,
       name: account.profile.full_name || account.profile.email,
       initials: workspaceInitials(account.profile.full_name || account.profile.email),
+      avatarPath: account.profile.avatar_path ?? null,
       isOwner: account.profile.is_owner,
     },
     workspaces: account.spaces.map(toSummary),

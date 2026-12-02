@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Check } from 'lucide-react'
 import { STORAGE_KEYS } from '@/config'
 import { Icon } from '@/components/Icon'
+import { Picture } from '@/components/Picture'
 import { useModal } from '@/components/useModal'
 import { workspaceColor, workspaceInitials } from '@/features/workspaces/avatar'
 import { useWorkspace, type WorkspaceSummary } from '@/features/workspaces/WorkspaceContext'
@@ -18,7 +19,7 @@ function Avatar({ ws, size }: { ws: WorkspaceSummary; size?: 'sm' | 'lg' }) {
     .join(' ')
   return (
     <span className={cls} style={{ background: workspaceColor(ws.id) }} aria-hidden="true">
-      {workspaceInitials(ws.name)}
+      <Picture path={ws.logoPath} initials={workspaceInitials(ws.name)} />
     </span>
   )
 }

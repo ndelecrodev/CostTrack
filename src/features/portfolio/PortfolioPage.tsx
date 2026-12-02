@@ -15,6 +15,8 @@ import { friendlyError } from '@/lib/errors'
 import { formatBRL, formatPct, percentOf, sumMoney, toDecimal } from '@/lib/money'
 import { DASHBOARD_PERIODS, monthLabel, spansYears } from '@/features/dashboard/labels'
 import { workspaceColor, workspaceInitials } from '@/features/workspaces/avatar'
+import { Picture } from '@/components/Picture'
+import { useAccount } from '@/features/workspaces/hooks'
 import { useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import { rememberWorkspace } from '@/features/workspaces/gate'
 import type { OverviewRow } from './api'
@@ -82,6 +84,8 @@ export function PortfolioPage() {
   }
 
   const { user } = useWorkspace()
+  const account = useAccount()
+  const logoOf = (id: string) => account.data?.spaces.find((x) => x.id === id)?.logo_path
   const toast = useToast()
   const [exporting, setExporting] = useState(false)
 
@@ -404,7 +408,10 @@ export function PortfolioPage() {
                               style={{ background: workspaceColor(r.workspace_id) }}
                               aria-hidden="true"
                             >
-                              {workspaceInitials(r.workspace_name)}
+                              <Picture
+                                path={logoOf(r.workspace_id)}
+                                initials={workspaceInitials(r.workspace_name)}
+                              />
                             </span>
                             <div>
                               <Link
@@ -480,7 +487,10 @@ export function PortfolioPage() {
                       style={{ background: workspaceColor(r.workspace_id) }}
                       aria-hidden="true"
                     >
-                      {workspaceInitials(r.workspace_name)}
+                      <Picture
+                        path={logoOf(r.workspace_id)}
+                        initials={workspaceInitials(r.workspace_name)}
+                      />
                     </span>
                     <div>
                       <Link

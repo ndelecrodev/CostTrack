@@ -9,6 +9,7 @@ import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
 import { friendlyError } from '@/lib/errors'
 import { formatBRL } from '@/lib/money'
+import { Picture } from '@/components/Picture'
 import { workspaceColor, workspaceInitials } from './avatar'
 import type { Space } from './api'
 import { useAccount, useSetArchived, useSpaceStats } from './hooks'
@@ -98,7 +99,7 @@ export function SpacesPage({ newOpen = false }: { newOpen?: boolean }) {
                     style={{ background: workspaceColor(space.id) }}
                     aria-hidden="true"
                   >
-                    {workspaceInitials(space.name)}
+                    <Picture path={space.logo_path} initials={workspaceInitials(space.name)} />
                   </span>
                   <div className={s.grow}>
                     <h2 className={s.cardTitle}>{space.name}</h2>
@@ -151,7 +152,7 @@ export function SpacesPage({ newOpen = false }: { newOpen?: boolean }) {
           {archived.map((space) => (
             <div key={space.id} className={s.archivedRow}>
               <span className={`${s.avatar} ${s.avatarSm}`} aria-hidden="true">
-                {workspaceInitials(space.name)}
+                <Picture path={space.logo_path} initials={workspaceInitials(space.name)} />
               </span>
               <div className={s.archivedInfo}>
                 <div className={s.archivedName}>{space.name}</div>

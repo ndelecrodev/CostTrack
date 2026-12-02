@@ -12,6 +12,7 @@ const profileSchema = z.object({
   is_owner: z.boolean(),
   active: z.boolean(),
   blocked: z.boolean(),
+  avatar_path: z.string().nullish(),
 })
 
 const workspaceRow = z.object({
@@ -19,6 +20,7 @@ const workspaceRow = z.object({
   name: z.string(),
   description: z.string().nullable(),
   archived: z.boolean(),
+  logo_path: z.string().nullish(),
 })
 
 const memberRowSchema = z.object({
@@ -35,6 +37,7 @@ export interface Space {
   name: string
   description: string | null
   archived: boolean
+  logo_path?: string | null
   role: z.infer<typeof roleSchema>
 }
 
@@ -49,12 +52,12 @@ export async function fetchAccount(userId: string): Promise<Account> {
   const [profileRes, membersRes] = await Promise.all([
     sb
       .from('profiles')
-      .select('id,email,full_name,is_owner,active,blocked')
+      .select('id,email,full_name,is_owner,active,blocked,avatar_path')
       .eq('id', userId)
       .single(),
     sb
       .from('workspace_members')
-      .select('workspace_id,role,workspaces(id,name,description,archived)')
+      .select('workspace_id,role,workspaces(id,name,description,archived,logo_path)')
       .eq('user_id', userId),
   ])
   if (profileRes.error) throw profileRes.error
