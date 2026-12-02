@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/Skeleton'
 import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
 import { friendlyError } from '@/lib/errors'
+import { count } from '@/lib/plural'
 import { formatBRL } from '@/lib/money'
 import { Picture } from '@/components/Picture'
 import { workspaceColor, workspaceInitials } from './avatar'
@@ -110,7 +111,7 @@ export function SpacesPage({ newOpen = false }: { newOpen?: boolean }) {
                 <dl className={s.stats}>
                   <div>
                     <dt>Projetos</dt>
-                    <dd>{st ? `${st.projects} ativos` : '—'}</dd>
+                    <dd>{st ? count(st.projects, 'ativo', 'ativos') : '—'}</dd>
                   </div>
                   <div>
                     <dt>Pessoas</dt>

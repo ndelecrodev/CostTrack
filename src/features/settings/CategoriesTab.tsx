@@ -9,6 +9,7 @@ import { Switch } from '@/components/Switch'
 import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
 import { friendlyError } from '@/lib/errors'
+import { count } from '@/lib/plural'
 import type { Category } from './api'
 import { useCategories, useSaveCategory } from './hooks'
 import s from './settings.module.css'
@@ -60,7 +61,7 @@ export function CategoriesTab({ ws }: { ws: string }) {
   return (
     <section className={s.panel} aria-label="Categorias">
       <div className={s.panelHead}>
-        <span className={s.dim}>{rows.length} categorias</span>
+        <span className={s.dim}>{count(rows.length, 'categoria', 'categorias')}</span>
         <Button onClick={() => open(null)}>
           <Plus size={16} aria-hidden="true" />
           Nova categoria

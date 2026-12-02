@@ -12,6 +12,7 @@ import b from '@/components/ui.module.css'
 import { PERIOD_LABEL, formatDate, periodRange, type PeriodPreset } from '@/lib/dates'
 import { portfolioFileName, saveBlob } from '@/lib/export/files'
 import { friendlyError } from '@/lib/errors'
+import { count } from '@/lib/plural'
 import { formatBRL, formatPct, percentOf, sumMoney, toDecimal } from '@/lib/money'
 import { DASHBOARD_PERIODS, monthLabel, spansYears } from '@/features/dashboard/labels'
 import { workspaceColor, workspaceInitials } from '@/features/workspaces/avatar'
@@ -244,7 +245,9 @@ export function PortfolioPage() {
               <span className={s.kpiLabel}>A pagar</span>
               <span className={`${s.kpiValue} ${s.warn}`}>{formatBRL(totals.aPagar)}</span>
               <span className={s.kpiSub}>
-                {totals.atrasados > 0 ? `${totals.atrasados} atrasados` : 'nenhum atrasado'}
+                {totals.atrasados > 0
+                  ? count(totals.atrasados, 'atrasado', 'atrasados')
+                  : 'nenhum atrasado'}
               </span>
             </div>
             <div className={s.kpi}>
@@ -457,7 +460,7 @@ export function PortfolioPage() {
                             {r.atrasados_qtd > 0 && (
                               <StatusChip
                                 status="atrasado"
-                                label={`${r.atrasados_qtd} atrasados`}
+                                label={count(r.atrasados_qtd, 'atrasado', 'atrasados')}
                               />
                             )}
                             {r.em_aprovacao_qtd > 0 && (
@@ -526,7 +529,10 @@ export function PortfolioPage() {
                   {(r.atrasados_qtd > 0 || r.em_aprovacao_qtd > 0) && (
                     <div className={s.badges}>
                       {r.atrasados_qtd > 0 && (
-                        <StatusChip status="atrasado" label={`${r.atrasados_qtd} atrasados`} />
+                        <StatusChip
+                          status="atrasado"
+                          label={count(r.atrasados_qtd, 'atrasado', 'atrasados')}
+                        />
                       )}
                       {r.em_aprovacao_qtd > 0 && (
                         <StatusChip

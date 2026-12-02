@@ -3,6 +3,7 @@ import { Skeleton } from '@/components/Skeleton'
 import b from '@/components/ui.module.css'
 import { periodRange } from '@/lib/dates'
 import { friendlyError } from '@/lib/errors'
+import { count } from '@/lib/plural'
 import { formatBRL } from '@/lib/money'
 import { useVendors } from './hooks'
 import s from './settings.module.css'
@@ -14,7 +15,9 @@ export function VendorsTab({ ws }: { ws: string }) {
   return (
     <section className={s.panel} aria-label="Fornecedores">
       <div className={s.panelHead}>
-        <span className={s.dim}>{rows.length} fornecedores · totais do ano</span>
+        <span className={s.dim}>
+          {count(rows.length, 'fornecedor', 'fornecedores')} · totais do ano
+        </span>
       </div>
       {q.isPending ? (
         <div
