@@ -291,3 +291,35 @@ describe('expense form', () => {
     expect(within(dialog).queryByRole('button', { name: 'Salvar' })).not.toBeInTheDocument()
   })
 })
+
+describe('hostile text from the database', () => {
+  const payloads = [
+    '<img src=x onerror="window.__pwned=1">',
+    '<script>window.__pwned=1</script>',
+    '"><svg onload="window.__pwned=1">',
+    '=HYPERLINK("http://evil.example","clique")',
+  ]
+
+  it.each(payloads)('shows %s as plain text and creates no elements', async (payload) => {
+    api.listExpenses.mockResolvedValue({
+      rows: [
+        row({
+          id: 'x1',
+          description: payload,
+          vendor_name: payload,
+          project_name: payload,
+          category_name: payload,
+          created_by_name: payload,
+          notes: payload,
+        }),
+      ],
+      total: 1,
+    })
+    const { container } = renderAt('/e/aurora/lancamentos')
+    expect((await screen.findAllByText(payload)).length).toBeGreaterThan(0)
+    expect(
+      container.querySelector('img[src="x"], script, svg[onload], [onerror], [onload]'),
+    ).toBeNull()
+    expect((window as unknown as { __pwned?: number }).__pwned).toBeUndefined()
+  })
+})
