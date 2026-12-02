@@ -126,3 +126,41 @@ test.describe('collapsing menu (desktop only)', () => {
     )
   })
 })
+
+test.describe('workspace switcher popover (desktop only)', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) < 900, 'desktop menu only')
+
+  for (const pinned of [true, false]) {
+    test(`opens past the menu edge when the menu is ${pinned ? 'pinned' : 'a rail'}`, async ({
+      page,
+    }) => {
+      await mockBackend(page)
+      await page.goto('/#/e/aurora')
+      await expect(page.locator('h1').first()).toBeVisible()
+      if (!pinned) {
+        await page.getByRole('button', { name: 'Desafixar o menu lateral' }).click()
+        await page.mouse.move(20, 300)
+        await page.waitForTimeout(400)
+      }
+      await page
+        .getByRole('navigation', { name: 'Principal' })
+        .getByRole('button', { name: /Clínica Aurora/ })
+        .click()
+      const pop = page.getByRole('group', { name: 'Espaços de trabalho' })
+      await expect(pop).toBeVisible()
+      await page.waitForTimeout(300)
+      const box = await pop.boundingBox()
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeGreaterThan(300)
+      // the whole popover must be hit-testable, i.e. not clipped by the menu
+      const hit = await page.evaluate(
+        ([x, y]) =>
+          document
+            .elementFromPoint(x as number, y as number)
+            ?.closest('[role="group"]')
+            ?.getAttribute('aria-label'),
+        [(box?.x ?? 0) + (box?.width ?? 0) - 20, (box?.y ?? 0) + 20],
+      )
+      expect(hit).toBe('Espaços de trabalho')
+    })
+  }
+})
