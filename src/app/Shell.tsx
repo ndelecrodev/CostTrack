@@ -1,11 +1,13 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { LogOut } from 'lucide-react'
+import { LogOut, Monitor, Moon, Pin, PinOff, Sun } from 'lucide-react'
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/config'
 import { BrandMark } from '@/components/BrandMark'
 import { Icon } from '@/components/Icon'
 import { useModal } from '@/components/useModal'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { useTheme, type ThemePreference } from '@/lib/theme'
+import { useSidebarPinned } from '@/lib/sidebar'
 import { workspaceColor } from '@/features/workspaces/avatar'
 import { useOptionalWorkspace, useWorkspace } from '@/features/workspaces/WorkspaceContext'
 import { ICON_PATHS, ROLE_LABEL, mobileTabs, moreItems, sidebarItems, type NavKey } from './nav'
@@ -13,25 +15,46 @@ import { WorkspaceSwitcherDesktop, WorkspaceSwitcherMobile } from './WorkspaceSw
 import { OfflineBanner } from './OfflineBanner'
 import s from './Shell.module.css'
 
+const THEME_ICON = { light: Sun, dark: Moon, system: Monitor } as const
+const THEME_LABEL: Record<ThemePreference, string> = {
+  light: 'Claro',
+  dark: 'Escuro',
+  system: 'Automático',
+}
+
 function pendingFor(key: NavKey, pending: number): number {
   return key === 'aprovacoes' ? pending : 0
 }
 
-function Sidebar() {
+function Sidebar({ pinned, onTogglePin }: { pinned: boolean; onTogglePin: () => void }) {
   const { user, current } = useWorkspace()
   const { signOut } = useAuth()
+  const { theme, cycle } = useTheme()
+  const ThemeIcon = THEME_ICON[theme]
   const items = sidebarItems(current.role, current.id, current.name)
   return (
-    <nav className={s.sidebar} aria-label="Principal">
-      <Link to="/portfolio" className={s.brand}>
-        <span className={s.brandMark}>
-          <BrandMark />
-        </span>
-        <span className={s.brandText}>
-          <span className={s.brandName}>{PRODUCT_NAME}</span>
-          <span className={s.brandSub}>{PRODUCT_TAGLINE}</span>
-        </span>
-      </Link>
+    <nav className={s.sidebar} aria-label="Principal" data-pinned={pinned}>
+      <div className={s.brandRow}>
+        <Link to="/portfolio" className={s.brand}>
+          <span className={s.brandMark}>
+            <BrandMark />
+          </span>
+          <span className={`${s.brandText} ${s.rl}`}>
+            <span className={s.brandName}>{PRODUCT_NAME}</span>
+            <span className={s.brandSub}>{PRODUCT_TAGLINE}</span>
+          </span>
+        </Link>
+        <button
+          type="button"
+          className={`${s.pinBtn} ${s.rh}`}
+          aria-pressed={pinned}
+          aria-label={pinned ? 'Desafixar o menu lateral' : 'Fixar o menu lateral'}
+          title={pinned ? 'Desafixar: o menu recolhe quando o mouse sai' : 'Fixar o menu aberto'}
+          onClick={onTogglePin}
+        >
+          {pinned ? <PinOff size={18} aria-hidden="true" /> : <Pin size={18} aria-hidden="true" />}
+        </button>
+      </div>
 
       <WorkspaceSwitcherDesktop />
 
@@ -40,10 +63,10 @@ function Sidebar() {
           const n = pendingFor(it.key, current.pending)
           return (
             <div key={it.key} className={s.navList}>
-              {it.head && <span className={s.navHead}>{it.head}</span>}
+              {it.head && <span className={`${s.navHead} ${s.rl}`}>{it.head}</span>}
               <NavLink to={it.to} end={it.key === 'dashboard'} className={s.navLink}>
                 <Icon path={ICON_PATHS[it.key]} />
-                <span className={s.navLabel}>{it.label}</span>
+                <span className={`${s.navLabel} ${s.rl}`}>{it.label}</span>
                 {n > 0 && (
                   <span className={s.badge} aria-label={`${n} pendentes`}>
                     {n}
@@ -61,7 +84,7 @@ function Sidebar() {
             <span className={s.userAvatar} aria-hidden="true">
               {user.initials}
             </span>
-            <span className={s.userText}>
+            <span className={`${s.userText} ${s.rl}`}>
               <span className={s.wsName}>{user.name}</span>
               <span className={s.wsRole}>
                 {user.isOwner ? 'Proprietário' : ROLE_LABEL[current.role]}
@@ -70,7 +93,16 @@ function Sidebar() {
           </Link>
           <button
             type="button"
-            className={s.iconLink}
+            className={`${s.iconLink} ${s.rh}`}
+            aria-label={`Tema: ${THEME_LABEL[theme]}. Trocar`}
+            title={`Tema: ${THEME_LABEL[theme]}. Clique para trocar`}
+            onClick={cycle}
+          >
+            <ThemeIcon size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`${s.iconLink} ${s.rh}`}
             aria-label="Sair da conta"
             onClick={() => void signOut()}
           >
@@ -191,12 +223,13 @@ function focusMain(e: MouseEvent<HTMLAnchorElement>) {
 
 /** Layout for every workspace-scoped screen. */
 export function Shell() {
+  const { pinned, toggle } = useSidebarPinned()
   return (
-    <div className={s.root}>
+    <div className={s.root} data-pinned={pinned}>
       <a href="#conteudo" className={s.skip} onClick={focusMain}>
         Pular para o conteúdo
       </a>
-      <Sidebar />
+      <Sidebar pinned={pinned} onTogglePin={toggle} />
       <MobileChrome />
       <main className={s.main} id="conteudo" tabIndex={-1}>
         <OfflineBanner />

@@ -6,4 +6,5 @@ export const MOBILE_BREAKPOINT = 900
 export const STORAGE_KEYS = {
   theme: 'costtrack-theme',
   workspace: 'costtrack-ws',
+  sidebarPinned: 'costtrack-sidebar',
 } as const
