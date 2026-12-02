@@ -19,6 +19,7 @@
   gap: 16px;
 }
 .kpi {
+  container-type: inline-size;
   flex: 1 1 220px;
   padding: 20px;
   background: var(--surface);
@@ -35,7 +36,8 @@
   font-weight: 500;
 }
 .kpiValue {
-  font-size: 28px;
+  font-size: clamp(20px, 12cqw, 28px);
+  white-space: nowrap;
   line-height: 34px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -309,7 +311,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 899.98px) {
+@media (max-width: 1299.98px) {
   .tableWrap {
     display: none;
   }
@@ -317,7 +319,18 @@
     display: block;
   }
 }
+@media (min-width: 1140px) and (max-width: 1299.98px) {
+  [data-pinned='false'] .tableWrap {
+    display: block;
+  }
+  [data-pinned='false'] .cards {
+    display: none;
+  }
+}
 @media (max-width: 620px) {
+  .filters {
+    width: 100%;
+  }
   .filters > * {
     flex: 1 1 100%;
   }

@@ -201,6 +201,16 @@
   gap: 4px;
   border-bottom: 1px solid var(--line);
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 620px) {
+  /* the last tab fades out when there is more to scroll to */
+  .tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
 }
 .tab {
   min-height: 44px;

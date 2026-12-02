@@ -249,7 +249,11 @@ export function ApprovalsPage() {
                   >
                     Recusar…
                   </Button>
-                  <Link to={`/e/${ws}/lancamentos/${r.id}`} style={{ fontWeight: 600 }}>
+                  <Link
+                    to={`/e/${ws}/lancamentos/${r.id}`}
+                    className="tapLink"
+                    style={{ fontWeight: 600 }}
+                  >
                     Ver detalhes e anexos
                   </Link>
                 </div>
@@ -381,7 +385,7 @@ function DecisionsTable({ items }: { items: Decision[] }) {
       role="region"
       aria-label="Tabela com rolagem horizontal"
     >
-      <table className={s.table}>
+      <table className={`${s.table} rtable`}>
         <caption className="sr-only">Decisões de aprovação recentes</caption>
         <thead>
           <tr>
@@ -395,19 +399,23 @@ function DecisionsTable({ items }: { items: Decision[] }) {
         <tbody>
           {items.map((d) => (
             <tr key={d.id}>
-              <td className={s.when}>{formatWhen(d.at)}</td>
-              <td>
+              <td className={s.when} data-label="Quando">
+                {formatWhen(d.at)}
+              </td>
+              <td data-label="">
                 <div className={s.strong}>{d.title}</div>
                 {d.reason && <div className={s.sub}>Motivo: {d.reason}</div>}
               </td>
-              <td>
+              <td data-label="Decisão">
                 <StatusChip
                   status={d.decision === 'aprovado' ? 'pago' : 'recusado'}
                   label={d.decision === 'aprovado' ? 'Aprovado' : 'Recusado'}
                 />
               </td>
-              <td>{d.who}</td>
-              <td className={s.num}>{d.amount === null ? '—' : formatBRL(d.amount)}</td>
+              <td data-label="Por">{d.who}</td>
+              <td className={s.num} data-label="Valor">
+                {d.amount === null ? '—' : formatBRL(d.amount)}
+              </td>
             </tr>
           ))}
         </tbody>

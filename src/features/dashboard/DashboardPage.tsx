@@ -360,7 +360,7 @@ export function DashboardPage() {
             <h2 id="proj-title" className={s.h2}>
               Orçamento por projeto
             </h2>
-            <Link to={`/e/${ws}/projetos`} style={{ fontWeight: 600 }}>
+            <Link to={`/e/${ws}/projetos`} className="tapLink" style={{ fontWeight: 600 }}>
               Ver projetos
             </Link>
           </div>
@@ -377,7 +377,7 @@ export function DashboardPage() {
               role="region"
               aria-label="Tabela com rolagem horizontal"
             >
-              <table className={s.table}>
+              <table className={`${s.table} rtable`}>
                 <caption className="sr-only">Orçamento e realizado por projeto</caption>
                 <thead>
                   <tr>
@@ -399,7 +399,7 @@ export function DashboardPage() {
                     const hot = Number(p.orcamento) > 0 && uso >= alertAt
                     return (
                       <tr key={p.project_id}>
-                        <td>
+                        <td data-label="">
                           <Link
                             to={`/e/${ws}/projetos/${p.project_id}`}
                             className={s.strong}
@@ -408,11 +408,13 @@ export function DashboardPage() {
                             {p.project_name}
                           </Link>
                         </td>
-                        <td className={`${s.right} ${s.num} ${s.muted}`}>
+                        <td className={`${s.right} ${s.num} ${s.muted}`} data-label="Orçamento">
                           {formatBRL(p.orcamento)}
                         </td>
-                        <td className={`${s.right} ${s.num}`}>{formatBRL(p.realizado)}</td>
-                        <td className={s.useCell}>
+                        <td className={`${s.right} ${s.num}`} data-label="Realizado">
+                          {formatBRL(p.realizado)}
+                        </td>
+                        <td className={s.useCell} data-label="Uso do orçamento">
                           <div className={s.useBar}>
                             <div className={s.track} aria-hidden="true">
                               <div

@@ -19,6 +19,7 @@
   gap: 16px;
 }
 .kpi {
+  container-type: inline-size;
   flex: 1 1 220px;
   padding: 20px;
   background: var(--surface);
@@ -35,7 +36,8 @@
   font-weight: 500;
 }
 .kpiValue {
-  font-size: 28px;
+  font-size: clamp(20px, 12cqw, 28px);
+  white-space: nowrap;
   line-height: 34px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -230,6 +232,7 @@
 }
 .num {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .useCell {
   width: 34%;

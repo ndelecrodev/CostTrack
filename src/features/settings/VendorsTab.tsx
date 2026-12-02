@@ -39,7 +39,7 @@ export function VendorsTab({ ws }: { ws: string }) {
           role="region"
           aria-label="Tabela com rolagem horizontal"
         >
-          <table className={s.table}>
+          <table className={`${s.table} rtable`}>
             <caption className="sr-only">Fornecedores</caption>
             <thead>
               <tr>
@@ -56,10 +56,14 @@ export function VendorsTab({ ws }: { ws: string }) {
             <tbody>
               {rows.map((v) => (
                 <tr key={v.id}>
-                  <td>{v.name}</td>
-                  <td>{v.currency}</td>
-                  <td className={s.num}>{v.expenses}</td>
-                  <td className={s.num}>{formatBRL(v.total)}</td>
+                  <td data-label="">{v.name}</td>
+                  <td data-label="Moeda">{v.currency}</td>
+                  <td className={s.num} data-label="Lançamentos">
+                    {v.expenses}
+                  </td>
+                  <td className={s.num} data-label="Total">
+                    {formatBRL(v.total)}
+                  </td>
                 </tr>
               ))}
             </tbody>

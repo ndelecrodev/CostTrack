@@ -131,6 +131,7 @@
 .num {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .sortBtn {
   display: inline-flex;
@@ -203,9 +204,15 @@
 }
 .cardTop {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 2px 12px;
   align-items: flex-start;
+}
+/* on a very narrow screen the amount drops under the title instead of squeezing it */
+.cardTop > a {
+  flex: 1 1 150px;
+  min-width: 0;
 }
 .cardMeta {
   display: flex;
@@ -485,13 +492,30 @@
   justify-content: space-between;
 }
 
-@media (max-width: 899.98px) {
+@media (max-width: 1299.98px) {
   .tableWrap {
     display: none;
   }
   .cards {
     display: block;
   }
+  .desktopOnly {
+    display: none;
+  }
+}
+/* menu collapsed into a rail: there is room for the table again */
+@media (min-width: 1140px) and (max-width: 1299.98px) {
+  [data-pinned='false'] .tableWrap {
+    display: block;
+  }
+  [data-pinned='false'] .cards {
+    display: none;
+  }
+  [data-pinned='false'] .desktopOnly {
+    display: initial;
+  }
+}
+@media (max-width: 899.98px) {
   .toolbar {
     padding: 12px;
   }
@@ -500,9 +524,6 @@
   }
   .foot {
     padding: 12px;
-  }
-  .desktopOnly {
-    display: none;
   }
 }
 @media (max-width: 620px) {

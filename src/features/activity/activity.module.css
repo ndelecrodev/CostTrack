@@ -79,7 +79,7 @@
   font-size: 13px;
   color: var(--text-2);
 }
-@media (max-width: 899.98px) {
+@media (max-width: 1059.98px) {
   .tableWrap {
     display: none;
   }

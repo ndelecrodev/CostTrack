@@ -59,6 +59,8 @@ textarea:focus-visible,
 
 .sr-only {
   position: absolute;
+  /* pinned to the left edge: otherwise hidden text inside a wide table stretches the page */
+  left: 0;
   width: 1px;
   height: 1px;
   margin: -1px;
@@ -80,5 +82,73 @@ textarea:focus-visible,
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Tables that turn into stacked cards on phones. Each cell carries data-label with its column name;
+   an empty label makes the cell a full-width block (names, descriptions). */
+@media (max-width: 620px) {
+  table.rtable.rtable {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  table.rtable.rtable thead {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table.rtable.rtable tbody,
+  table.rtable.rtable tr {
+    display: block;
+  }
+  table.rtable.rtable tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  table.rtable.rtable td,
+  table.rtable.rtable th[scope='row'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    min-height: 32px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+  }
+  table.rtable.rtable td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    color: var(--text-3);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+  }
+  table.rtable.rtable td[data-label=''],
+  table.rtable.rtable th[scope='row'] {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: 6px;
+  }
+  table.rtable.rtable td[data-label='']::before {
+    content: none;
+  }
+}
+
+/* Standalone links and "details" toggles need a finger-sized area on phones and tablets */
+@media (max-width: 899.98px), (pointer: coarse) {
+  .tapLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  details > summary {
+    padding-block: 12px;
   }
 }
