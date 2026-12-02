@@ -45,12 +45,16 @@ export function latestByActor(
   return out
 }
 
+/**
+ * workspace_members points at profiles twice (user_id and added_by), so the embed must name the
+ * column: without `!user_id` PostgREST answers PGRST201 (ambiguous relationship) and the list fails.
+ */
 export async function fetchMembers(ws: string): Promise<Member[]> {
   const sb = requireSupabase()
   const [members, logins] = await Promise.all([
     sb
       .from('workspace_members')
-      .select('user_id,role,created_at,profiles(full_name,email,is_owner,blocked)')
+      .select('user_id,role,created_at,profiles!user_id(full_name,email,is_owner,blocked)')
       .eq('workspace_id', ws),
     sb
       .from('audit_log')
