@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Download } from 'lucide-react'
+import { Download, FileText } from 'lucide-react'
 import { PageHeader } from '@/app/Shell'
 import { Button } from '@/components/Button'
 import { Field } from '@/components/Field'
@@ -8,6 +8,7 @@ import { useToast } from '@/components/Toast'
 import b from '@/components/ui.module.css'
 import { isISODate, periodRange } from '@/lib/dates'
 import { friendlyError } from '@/lib/errors'
+import { PDF_MAX_ROWS, PdfTooLargeError, type PdfOptions } from '@/lib/export/pdf'
 import { DEFAULT_PARAMS } from '@/features/expenses/filters'
 import { useExpenseList, useLookups } from '@/features/expenses/hooks'
 import { useWorkspace } from '@/features/workspaces/WorkspaceContext'
@@ -16,6 +17,7 @@ import {
   MAX_EXPORT_ROWS,
   downloadCsv,
   downloadExcel,
+  downloadPdf,
   fetchAllExpenses,
   fetchPayables,
   type ExportContext,
@@ -24,6 +26,31 @@ import {
 import s from './reports.module.css'
 
 type ModelId = 'resumo' | 'detalhados' | 'projeto' | 'contas'
+
+/** What each model puts in the PDF. */
+const PDF_BY_MODEL: Record<ModelId, PdfOptions> = {
+  resumo: { title: 'Resumo executivo', summary: true, breakdowns: true, expenses: false },
+  projeto: {
+    title: 'Orçado x realizado por projeto',
+    summary: true,
+    chart: false,
+    breakdowns: true,
+    expenses: false,
+  },
+  detalhados: {
+    title: 'Lançamentos detalhados',
+    summary: false,
+    breakdowns: false,
+    expenses: true,
+  },
+  contas: {
+    title: 'Contas a pagar',
+    summary: false,
+    breakdowns: false,
+    expenses: true,
+    payables: true,
+  },
+}
 
 const MODELS: { id: ModelId; name: string; text: string }[] = [
   {
@@ -55,7 +82,7 @@ export function ReportsPage() {
   const [params, setParams] = useSearchParams()
   const lookups = useLookups(ws)
   const [model, setModel] = useState<ModelId>('resumo')
-  const [busy, setBusy] = useState<'excel' | 'csv' | null>(null)
+  const [busy, setBusy] = useState<'excel' | 'csv' | 'pdf' | null>(null)
   const [progress, setProgress] = useState('')
   const [error, setError] = useState('')
 
@@ -97,7 +124,7 @@ export function ReportsPage() {
         : null
       : (all.data?.total ?? null)
 
-  async function run(kind: 'excel' | 'csv') {
+  async function run(kind: 'excel' | 'csv' | 'pdf') {
     setBusy(kind)
     setError('')
     try {
@@ -114,7 +141,13 @@ export function ReportsPage() {
         setError('Não há lançamentos neste período e projeto.')
         return
       }
-      setProgress(kind === 'excel' ? 'Montando o arquivo Excel…' : 'Montando o CSV…')
+      setProgress(
+        kind === 'excel'
+          ? 'Montando o arquivo Excel…'
+          : kind === 'pdf'
+            ? 'Montando o PDF…'
+            : 'Montando o CSV…',
+      )
       await new Promise((r) => window.setTimeout(r, 30))
       const res =
         kind === 'excel'
@@ -125,7 +158,9 @@ export function ReportsPage() {
               activeSheet:
                 model === 'resumo' ? 'Resumo' : model === 'projeto' ? 'Por projeto' : 'Lançamentos',
             })
-          : downloadCsv(ctx, rows)
+          : kind === 'pdf'
+            ? await downloadPdf(ctx, scope, rows, PDF_BY_MODEL[model])
+            : downloadCsv(ctx, rows)
       toast.show(
         `${res.fileName} baixado (${res.rows} ${res.rows === 1 ? 'lançamento' : 'lançamentos'}).`,
       )
@@ -133,7 +168,9 @@ export function ReportsPage() {
       setError(
         err instanceof ExportTooLargeError
           ? `São ${err.total} lançamentos, mais que o limite de ${MAX_EXPORT_ROWS} por arquivo. Reduza o período ou filtre por projeto.`
-          : friendlyError(err),
+          : err instanceof PdfTooLargeError
+            ? `São ${err.total} lançamentos, mais do que cabe num PDF legível (${PDF_MAX_ROWS}). Reduza o período, filtre por projeto ou baixe em Excel.`
+            : friendlyError(err),
       )
     } finally {
       setBusy(null)
@@ -145,7 +182,7 @@ export function ReportsPage() {
     <>
       <PageHeader
         title="Relatórios"
-        subtitle="Escolha um modelo, ajuste o período e baixe em Excel ou CSV"
+        subtitle="Escolha um modelo, ajuste o período e baixe em Excel, PDF ou CSV"
       />
 
       <div className={s.layout}>
@@ -241,6 +278,16 @@ export function ReportsPage() {
             <Button
               variant="secondary"
               size="lg"
+              loading={busy === 'pdf'}
+              disabled={!datesOk || busy !== null}
+              onClick={() => void run('pdf')}
+            >
+              <FileText size={16} aria-hidden="true" />
+              Baixar PDF
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
               loading={busy === 'csv'}
               disabled={!datesOk || busy !== null}
               onClick={() => void run('csv')}
@@ -272,6 +319,10 @@ export function ReportsPage() {
               <li>Barras de uso do orçamento e cor de alerta a partir do limite do espaço</li>
               <li>Gráfico mensal na aba Resumo</li>
               <li>Pronto para imprimir em A4 na horizontal</li>
+              <li>
+                No PDF: capa com o período, indicadores, gráfico e tabelas organizadas, com número
+                de página, pronto para enviar ou imprimir
+              </li>
             </ul>
           </div>
         </section>

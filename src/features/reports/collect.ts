@@ -3,7 +3,8 @@ import { formatDate } from '@/lib/dates'
 import { csvBlob } from '@/lib/export/csv'
 import { buildReportWorkbook, workbookToBlob } from '@/lib/export/excel'
 import { renderMonthlyChartPng } from '@/lib/export/chartImage'
-import { csvFileName, saveBlob, xlsxFileName } from '@/lib/export/files'
+import { csvFileName, pdfFileName, saveBlob, xlsxFileName } from '@/lib/export/files'
+import type { PdfOptions } from '@/lib/export/pdf'
 import type { ExportExpenseRow, ReportData, WorkbookOptions } from '@/lib/export/types'
 import {
   fetchByCategory,
@@ -215,5 +216,19 @@ export function downloadCsv(
 ): { fileName: string; rows: number } {
   const fileName = csvFileName(ctx.workspaceName)
   saveBlob(csvBlob(expensesToCsvRows(expenses)), fileName)
+  return { fileName, rows: expenses.length }
+}
+
+/** The PDF library is only fetched when someone asks for a PDF. */
+export async function downloadPdf(
+  ctx: ExportContext,
+  scope: ExportScope,
+  expenses: ExpenseRow[],
+  options: PdfOptions,
+): Promise<{ fileName: string; rows: number }> {
+  const data = await collectReportData(ctx, scope, expenses, false)
+  const { buildReportPdf } = await import('@/lib/export/pdf')
+  const fileName = pdfFileName(ctx.workspaceName)
+  saveBlob(await buildReportPdf(data, options), fileName)
   return { fileName, rows: expenses.length }
 }
