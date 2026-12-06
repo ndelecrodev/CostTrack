@@ -60,3 +60,19 @@ test('the Excel export still works under the CSP', async ({ page }) => {
   expect((await download).suggestedFilename()).toMatch(/\.xlsx$/)
   expect(violations).toEqual([])
 })
+
+test('the PDF report downloads from Reports under the CSP', async ({ page }) => {
+  await mockBackend(page)
+  const violations: string[] = []
+  page.on('console', (m) => {
+    if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text())
+  })
+  await page.goto('/#/e/aurora/relatorios')
+  const button = page.getByRole('button', { name: 'Baixar PDF' })
+  await expect(button).toBeEnabled()
+  const download = page.waitForEvent('download')
+  await button.click()
+  const file = await download
+  expect(file.suggestedFilename()).toMatch(/^relatorio-custos_.+\.pdf$/)
+  expect(violations).toEqual([])
+})

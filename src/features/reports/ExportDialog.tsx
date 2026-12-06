@@ -5,6 +5,7 @@ import { useToast } from '@/components/Toast'
 import { useModal } from '@/components/useModal'
 import b from '@/components/ui.module.css'
 import { friendlyError } from '@/lib/errors'
+import { PDF_MAX_ROWS, PdfTooLargeError } from '@/lib/export/pdf'
 import { formatBRL } from '@/lib/money'
 import type { ExpenseRow } from '@/features/expenses/api'
 import type { ListParams } from '@/features/expenses/filters'
@@ -13,6 +14,7 @@ import {
   MAX_EXPORT_ROWS,
   downloadCsv,
   downloadExcel,
+  downloadPdf,
   fetchAllExpenses,
   fetchSelected,
   type ExportContext,
@@ -37,7 +39,7 @@ interface Props {
   onClose: () => void
 }
 
-type Format = 'excel' | 'csv'
+type Format = 'excel' | 'pdf' | 'csv'
 
 export function ExportDialog({
   ctx,
@@ -80,7 +82,13 @@ export function ExportDialog({
         setError('Não há lançamentos para exportar com esta escolha.')
         return
       }
-      setProgress(format === 'excel' ? 'Montando o arquivo Excel…' : 'Montando o CSV…')
+      setProgress(
+        format === 'excel'
+          ? 'Montando o arquivo Excel…'
+          : format === 'pdf'
+            ? 'Montando o PDF…'
+            : 'Montando o CSV…',
+      )
       // Let the progress text paint before the CPU-heavy part.
       await new Promise((r) => window.setTimeout(r, 30))
       const res =
@@ -91,7 +99,14 @@ export function ExportDialog({
               includeReceiptLinks: links,
               activeSheet: summary ? 'Resumo' : 'Lançamentos',
             })
-          : downloadCsv(ctx, rows)
+          : format === 'pdf'
+            ? await downloadPdf(ctx, scope, rows, {
+                title: 'Relatório de lançamentos',
+                summary,
+                breakdowns,
+                expenses: true,
+              })
+            : downloadCsv(ctx, rows)
       toast.show(
         `${res.fileName} baixado (${res.rows} ${res.rows === 1 ? 'lançamento' : 'lançamentos'}).`,
       )
@@ -100,7 +115,9 @@ export function ExportDialog({
       setError(
         err instanceof ExportTooLargeError
           ? `São ${err.total} lançamentos, mais que o limite de ${MAX_EXPORT_ROWS} por arquivo. Reduza o período ou filtre por projeto.`
-          : friendlyError(err),
+          : err instanceof PdfTooLargeError
+            ? `São ${err.total} lançamentos, mais do que cabe num PDF legível (${PDF_MAX_ROWS}). Filtre mais ou baixe em Excel.`
+            : friendlyError(err),
       )
     } finally {
       setBusy(false)
@@ -197,6 +214,21 @@ export function ExportDialog({
                 </span>
               </span>
             </label>
+            <label className={radio(format === 'pdf')}>
+              <input
+                type="radio"
+                name="formato"
+                checked={format === 'pdf'}
+                onChange={() => setFormat('pdf')}
+              />
+              <span>
+                <span className={s.choiceTitle}>PDF (.pdf)</span>
+                <span className={s.choiceText}>
+                  Documento organizado para ler, enviar ou imprimir: capa, indicadores, tabelas e
+                  numeração de páginas.
+                </span>
+              </span>
+            </label>
             <label className={radio(format === 'csv')}>
               <input
                 type="radio"
@@ -215,6 +247,31 @@ export function ExportDialog({
           </div>
         </fieldset>
 
+        {format === 'pdf' && (
+          <fieldset className={s.group} disabled={busy}>
+            <legend className={s.legend}>3. Incluir no PDF</legend>
+            <label className={b.check}>
+              <input
+                type="checkbox"
+                checked={summary}
+                onChange={(e) => setSummary(e.target.checked)}
+              />
+              Indicadores e gráfico mensal
+            </label>
+            <label className={b.check}>
+              <input
+                type="checkbox"
+                checked={breakdowns}
+                onChange={(e) => setBreakdowns(e.target.checked)}
+              />
+              Orçamento por projeto e gasto por categoria
+            </label>
+            <p className={b.help}>
+              A lista de lançamentos sempre vai no PDF, até {PDF_MAX_ROWS.toLocaleString('pt-BR')}{' '}
+              linhas. Acima disso, use o Excel.
+            </p>
+          </fieldset>
+        )}
         {format === 'excel' && (
           <fieldset className={s.group} disabled={busy}>
             <legend className={s.legend}>3. Incluir no Excel</legend>
@@ -277,7 +334,7 @@ export function ExportDialog({
           </Button>
           <Button loading={busy} onClick={() => void run()}>
             <Download size={16} aria-hidden="true" />
-            {format === 'excel' ? 'Baixar Excel' : 'Baixar CSV'}
+            {format === 'excel' ? 'Baixar Excel' : format === 'pdf' ? 'Baixar PDF' : 'Baixar CSV'}
           </Button>
         </div>
       </div>

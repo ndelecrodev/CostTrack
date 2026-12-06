@@ -25,6 +25,11 @@ export function xlsxFileName(workspace: string, now: Date = new Date()): string 
   return `relatorio-custos_${slug(workspace)}_${dateStamp(now)}.xlsx`
 }
 
+/** relatorio-custos_<espaco>_AAAA-MM-DD.pdf */
+export function pdfFileName(workspace: string, now: Date = new Date()): string {
+  return `relatorio-custos_${slug(workspace)}_${dateStamp(now)}.pdf`
+}
+
 /** portfolio_AAAA-MM-DD.xlsx */
 export function portfolioFileName(now: Date = new Date()): string {
   return `portfolio_${dateStamp(now)}.xlsx`
